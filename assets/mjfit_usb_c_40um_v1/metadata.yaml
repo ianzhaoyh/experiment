@@ -1,0 +1,152 @@
+schema_version: '0.3'
+asset_id: mjfit_usb_c_40um_v1
+shape: mjfit_usb_c_40um
+family: regular_polygon
+source: mjfit usb_c.yaml (grip handle widened)
+yaw_symmetry_order: 2
+phase_tolerance_deg: 0.7558
+clearance_mm: 0.039999999999999994
+clearance_exported_m: 3.9999999999999996e-05
+peg_grip_width_m: 0.0084
+rl_insertion_depth_m: 0.0062
+socket_fixed_body: true
+socket_wall_height_mm: 6.2
+plate_thickness_m: 0.0062
+peg_length_m: 0.012
+handle_height_m: 0.02
+plate_size_m: 0.02
+lift_m: 0.003
+island_recess_m: 0.0015
+hole:
+  type: stadium
+  width: 0.00834
+  height: 0.00256
+  max_error: 1.0e-05
+islands:
+- type: stadium
+  width: 0.0065
+  height: 0.0007
+  max_error: 1.0e-05
+names:
+  peg_body: mjfit_usb_c_40um_v1_peg
+  socket_body: mjfit_usb_c_40um_v1_socket
+  peg_joint: mjfit_usb_c_40um_v1_peg_joint
+  grasp_site: mjfit_usb_c_40um_v1_grasp
+  tip_site: mjfit_usb_c_40um_v1_tip
+  socket_entry_site: mjfit_usb_c_40um_v1_entry
+  socket_bottom_site: mjfit_usb_c_40um_v1_exit
+  socket_bottom_contact_geom: mjfit_usb_c_40um_v1_foot_0
+  peg_collision_geom: mjfit_usb_c_40um_v1_peg_peg_ring_0
+  peg_collision_geoms:
+  - mjfit_usb_c_40um_v1_peg_peg_ring_0
+  - mjfit_usb_c_40um_v1_peg_peg_ring_1
+  - mjfit_usb_c_40um_v1_peg_peg_ring_2
+  - mjfit_usb_c_40um_v1_peg_peg_ring_3
+  - mjfit_usb_c_40um_v1_peg_peg_ring_4
+  - mjfit_usb_c_40um_v1_peg_peg_ring_5
+  - mjfit_usb_c_40um_v1_peg_peg_ring_6
+  - mjfit_usb_c_40um_v1_peg_peg_ring_7
+  - mjfit_usb_c_40um_v1_peg_peg_ring_8
+  - mjfit_usb_c_40um_v1_peg_peg_ring_9
+  - mjfit_usb_c_40um_v1_peg_peg_ring_10
+  - mjfit_usb_c_40um_v1_peg_peg_ring_11
+  - mjfit_usb_c_40um_v1_peg_peg_ring_12
+  - mjfit_usb_c_40um_v1_peg_peg_ring_13
+  - mjfit_usb_c_40um_v1_peg_peg_ring_14
+  - mjfit_usb_c_40um_v1_peg_peg_ring_15
+  - mjfit_usb_c_40um_v1_peg_peg_ring_16
+  - mjfit_usb_c_40um_v1_peg_peg_ring_17
+  - mjfit_usb_c_40um_v1_peg_peg_ring_18
+  - mjfit_usb_c_40um_v1_peg_peg_ring_19
+  - mjfit_usb_c_40um_v1_peg_peg_ring_20
+  - mjfit_usb_c_40um_v1_peg_peg_ring_21
+  - mjfit_usb_c_40um_v1_peg_peg_ring_22
+  - mjfit_usb_c_40um_v1_peg_peg_ring_23
+  - mjfit_usb_c_40um_v1_peg_peg_ring_24
+  - mjfit_usb_c_40um_v1_peg_peg_ring_25
+  - mjfit_usb_c_40um_v1_peg_peg_ring_26
+  - mjfit_usb_c_40um_v1_peg_peg_ring_27
+  - mjfit_usb_c_40um_v1_peg_peg_ring_28
+  - mjfit_usb_c_40um_v1_peg_peg_ring_29
+  - mjfit_usb_c_40um_v1_peg_peg_ring_30
+  - mjfit_usb_c_40um_v1_peg_peg_ring_31
+  - mjfit_usb_c_40um_v1_peg_peg_ring_32
+  - mjfit_usb_c_40um_v1_peg_peg_ring_33
+  - mjfit_usb_c_40um_v1_peg_peg_ring_34
+  - mjfit_usb_c_40um_v1_peg_peg_ring_35
+  - mjfit_usb_c_40um_v1_peg_peg_ring_36
+  - mjfit_usb_c_40um_v1_peg_peg_ring_37
+  - mjfit_usb_c_40um_v1_peg_peg_ring_38
+  - mjfit_usb_c_40um_v1_peg_peg_ring_39
+  - mjfit_usb_c_40um_v1_peg_peg_back_0
+  - mjfit_usb_c_40um_v1_peg_handle_0
+  peg_profile_geoms:
+  - mjfit_usb_c_40um_v1_peg_peg_ring_0
+  - mjfit_usb_c_40um_v1_peg_peg_ring_1
+  - mjfit_usb_c_40um_v1_peg_peg_ring_2
+  - mjfit_usb_c_40um_v1_peg_peg_ring_3
+  - mjfit_usb_c_40um_v1_peg_peg_ring_4
+  - mjfit_usb_c_40um_v1_peg_peg_ring_5
+  - mjfit_usb_c_40um_v1_peg_peg_ring_6
+  - mjfit_usb_c_40um_v1_peg_peg_ring_7
+  - mjfit_usb_c_40um_v1_peg_peg_ring_8
+  - mjfit_usb_c_40um_v1_peg_peg_ring_9
+  - mjfit_usb_c_40um_v1_peg_peg_ring_10
+  - mjfit_usb_c_40um_v1_peg_peg_ring_11
+  - mjfit_usb_c_40um_v1_peg_peg_ring_12
+  - mjfit_usb_c_40um_v1_peg_peg_ring_13
+  - mjfit_usb_c_40um_v1_peg_peg_ring_14
+  - mjfit_usb_c_40um_v1_peg_peg_ring_15
+  - mjfit_usb_c_40um_v1_peg_peg_ring_16
+  - mjfit_usb_c_40um_v1_peg_peg_ring_17
+  - mjfit_usb_c_40um_v1_peg_peg_ring_18
+  - mjfit_usb_c_40um_v1_peg_peg_ring_19
+  - mjfit_usb_c_40um_v1_peg_peg_ring_20
+  - mjfit_usb_c_40um_v1_peg_peg_ring_21
+  - mjfit_usb_c_40um_v1_peg_peg_ring_22
+  - mjfit_usb_c_40um_v1_peg_peg_ring_23
+  - mjfit_usb_c_40um_v1_peg_peg_ring_24
+  - mjfit_usb_c_40um_v1_peg_peg_ring_25
+  - mjfit_usb_c_40um_v1_peg_peg_ring_26
+  - mjfit_usb_c_40um_v1_peg_peg_ring_27
+  - mjfit_usb_c_40um_v1_peg_peg_ring_28
+  - mjfit_usb_c_40um_v1_peg_peg_ring_29
+  - mjfit_usb_c_40um_v1_peg_peg_ring_30
+  - mjfit_usb_c_40um_v1_peg_peg_ring_31
+  - mjfit_usb_c_40um_v1_peg_peg_ring_32
+  - mjfit_usb_c_40um_v1_peg_peg_ring_33
+  - mjfit_usb_c_40um_v1_peg_peg_ring_34
+  - mjfit_usb_c_40um_v1_peg_peg_ring_35
+  - mjfit_usb_c_40um_v1_peg_peg_ring_36
+  - mjfit_usb_c_40um_v1_peg_peg_ring_37
+  - mjfit_usb_c_40um_v1_peg_peg_ring_38
+  - mjfit_usb_c_40um_v1_peg_peg_ring_39
+  socket_wall_geoms: &id001
+  - mjfit_usb_c_40um_v1_plate_plate_0
+  - mjfit_usb_c_40um_v1_plate_plate_1
+  - mjfit_usb_c_40um_v1_plate_plate_2
+  - mjfit_usb_c_40um_v1_plate_plate_3
+  - mjfit_usb_c_40um_v1_plate_plate_4
+  - mjfit_usb_c_40um_v1_plate_plate_5
+  - mjfit_usb_c_40um_v1_plate_plate_6
+  - mjfit_usb_c_40um_v1_plate_plate_7
+  - mjfit_usb_c_40um_v1_plate_plate_8
+  - mjfit_usb_c_40um_v1_plate_plate_9
+  - mjfit_usb_c_40um_v1_plate_plate_10
+  - mjfit_usb_c_40um_v1_plate_plate_11
+  - mjfit_usb_c_40um_v1_plate_plate_12
+  - mjfit_usb_c_40um_v1_plate_plate_13
+  - mjfit_usb_c_40um_v1_plate_plate_14
+  - mjfit_usb_c_40um_v1_plate_plate_15
+  - mjfit_usb_c_40um_v1_plate_plate_16
+  - mjfit_usb_c_40um_v1_plate_plate_17
+  - mjfit_usb_c_40um_v1_plate_plate_18
+  - mjfit_usb_c_40um_v1_plate_plate_19
+  - mjfit_usb_c_40um_v1_plate_plate_20
+  - mjfit_usb_c_40um_v1_plate_plate_21
+  - mjfit_usb_c_40um_v1_plate_plate_22
+  - mjfit_usb_c_40um_v1_plate_plate_23
+  - mjfit_usb_c_40um_v1_plate_plate_24
+  - mjfit_usb_c_40um_v1_plate_plate_25
+  - mjfit_usb_c_40um_v1_plate_island_0
+  socket_profile_geoms: *id001

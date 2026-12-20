@@ -1,0 +1,27 @@
+<mujoco model="mjfit_triangle16_radial50um">
+  <asset>
+    <mesh name="mjfit_peg_prism" vertex="0.0159 0 -0.02 -0.00795 0.01376980392 -0.02 -0.00795 -0.01376980392 -0.02 0.0159 0 0.02 -0.00795 0.01376980392 0.02 -0.00795 -0.01376980392 0.02" />
+    <mesh name="mjfit_prism_0" vertex="0.024 -1.1564823173e-18 -0.0075 0.024 0.024 -0.0075 -0.013856406461 0.024 -0.0075 -0.008 0.013856406461 -0.0075 0.016 0 -0.0075 0.024 -1.1564823173e-18 0.0075 0.024 0.024 0.0075 -0.013856406461 0.024 0.0075 -0.008 0.013856406461 0.0075 0.016 0 0.0075" />
+    <mesh name="mjfit_prism_1" vertex="-0.013856406461 0.024 -0.0075 -0.024 0.024 -0.0075 -0.024 -0.024 -0.0075 -0.013856406461 -0.024 -0.0075 -0.008 -0.013856406461 -0.0075 -0.008 0.013856406461 -0.0075 -0.013856406461 0.024 0.0075 -0.024 0.024 0.0075 -0.024 -0.024 0.0075 -0.013856406461 -0.024 0.0075 -0.008 -0.013856406461 0.0075 -0.008 0.013856406461 0.0075" />
+    <mesh name="mjfit_prism_2" vertex="-0.013856406461 -0.024 -0.0075 0.024 -0.024 -0.0075 0.024 -1.1564823173e-18 -0.0075 0.016 0 -0.0075 -0.008 -0.013856406461 -0.0075 -0.013856406461 -0.024 0.0075 0.024 -0.024 0.0075 0.024 -1.1564823173e-18 0.0075 0.016 0 0.0075 -0.008 -0.013856406461 0.0075" />
+  </asset>
+  <worldbody>
+    <body name="mjfit_peg" pos="-0.12 0 0">
+      <freejoint name="mjfit_free" />
+      <geom name="mjfit_peg_profile" pos="0 0 0.02" density="1000" rgba="0.8 0.65 0.35 1" type="mesh" mesh="mjfit_peg_prism" solref="0.002 1" solimp="0.99 0.999 0.001" condim="4" margin="0" friction="1 0.01 0.001" />
+      <site name="mjfit_tip" pos="0 0 0" size="0.001" />
+      <site name="mjfit_grasp" pos="0 0 0.03" size="0.001" />
+    </body>
+    <body name="mjfit_plate" pos="0.08 0 0">
+      <geom name="mjfit_wall_0" type="mesh" mesh="mjfit_prism_0" pos="0 0 0.010499999999999999" density="1000" rgba="0.25 0.44 0.63 1" solref="0.002 1" solimp="0.99 0.999 0.001" condim="4" margin="0" friction="1 0.01 0.001" />
+      <geom name="mjfit_wall_1" type="mesh" mesh="mjfit_prism_1" pos="0 0 0.010499999999999999" density="1000" rgba="0.25 0.44 0.63 1" solref="0.002 1" solimp="0.99 0.999 0.001" condim="4" margin="0" friction="1 0.01 0.001" />
+      <geom name="mjfit_wall_2" type="mesh" mesh="mjfit_prism_2" pos="0 0 0.010499999999999999" density="1000" rgba="0.25 0.44 0.63 1" solref="0.002 1" solimp="0.99 0.999 0.001" condim="4" margin="0" friction="1 0.01 0.001" />
+      <geom name="mjfit_plate_foot_0" type="box" pos="-0.019 -0.019 0.0015" size=".004 .004 0.0015" rgba="0.19 0.29 0.4 1" solref="0.002 1" solimp="0.99 0.999 0.001" condim="4" margin="0" friction="1 0.01 0.001" />
+      <geom name="mjfit_plate_foot_1" type="box" pos="-0.019 0.019 0.0015" size=".004 .004 0.0015" rgba="0.19 0.29 0.4 1" solref="0.002 1" solimp="0.99 0.999 0.001" condim="4" margin="0" friction="1 0.01 0.001" />
+      <geom name="mjfit_plate_foot_2" type="box" pos="0.019 -0.019 0.0015" size=".004 .004 0.0015" rgba="0.19 0.29 0.4 1" solref="0.002 1" solimp="0.99 0.999 0.001" condim="4" margin="0" friction="1 0.01 0.001" />
+      <geom name="mjfit_plate_foot_3" type="box" pos="0.019 0.019 0.0015" size=".004 .004 0.0015" rgba="0.19 0.29 0.4 1" solref="0.002 1" solimp="0.99 0.999 0.001" condim="4" margin="0" friction="1 0.01 0.001" />
+      <site name="mjfit_entry" pos="0 0 0.018" size="0.001" />
+      <site name="mjfit_exit" pos="0 0 0.003" size="0.001" />
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,98 @@
+--- a/hexashell/runtime/episode.py
++++ b/hexashell/runtime/episode.py
+@@ -84,8 +84,8 @@
+     ladder: bool = False
+     #: RoboDojo only: robot.both, both arms' motions in the same actions (robot/both_proxy.py)
+     two_hands: bool = False
+-    max_turns: int = 100
+-    budget_s: float = 5400.0
++    max_turns: int | None = 100
++    budget_s: float | None = 5400.0
+     nudges: int = 3
+     #: the picture window (runtime/conversation.py): at most images_max pictures and images_bytes_max bytes of
+     #: data URIs (as sent) per request; beyond either the oldest go, down to images_low and 70% of the bytes
+@@ -168,7 +168,8 @@
+         # latest end (Session.deadline_budgets)
+         self.t_agent = self.t0
+         self.open_s: float | None = None
+-        self.deadline = self.t0 + session.deadline_budgets * settings.budget_s
++        self.deadline = (self.t0 + session.deadline_budgets * settings.budget_s
++                         if settings.budget_s is not None else float("inf"))
+         self.tools: list[dict] = []
+         self.conv: Conversation | None = None
+         self.gateway: Gateway | None = None
+@@ -208,7 +209,8 @@
+         session.open(s, self.rec, self._attach)
+         self.t_agent = time.monotonic()
+         self.open_s = round(self.t_agent - self.t0, 1)
+-        self.deadline = self.t_agent + session.deadline_budgets * s.budget_s
++        self.deadline = (self.t_agent + session.deadline_budgets * s.budget_s
++                         if s.budget_s is not None else float("inf"))
+         self.tools = session.tools()
+         self.conv = Conversation(cards.system_prompt(session.prompt_folder(), variant=session.prompt_variant()),
+                                  images_max=s.images_max, images_low=s.images_low,
+@@ -232,8 +234,15 @@
+                              total_s=s.cell_total_s, proxy=session.proxy, log=self.rec.event)
+         self.kernel.start()
+         text, self.used = session.card(s)
+-        text += (f"\nYou have up to {s.max_turns} replies and {s.budget_s / 60:.0f} minutes for this episode; "
+-                 f"{session.timing_note()}\n")
++        limits = []
++        if s.max_turns is not None:
++            limits.append(f"{s.max_turns} replies")
++        if s.budget_s is not None:
++            limits.append(f"{s.budget_s / 60:.0f} minutes")
++        if limits:
++            text += f"\nYou have up to {' and '.join(limits)} for this episode; {session.timing_note()}\n"
++        else:
++            text += f"\nOnly the benchmark's control step budget applies; {session.timing_note()}\n"
+         pictures = [self._keep(self.conv.picture(image, f"{cam} at the start", pinned=True, kind=f"start_{cam}"))
+                     for cam, image in session.start_pictures()]
+         self.conv.user(text, pictures)
+@@ -259,10 +268,10 @@
+             if self.session.over:
+                 self.end = "episode_over"
+                 return
+-            if self.turns >= s.max_turns:
++            if s.max_turns is not None and self.turns >= s.max_turns:
+                 self.end = "turn_limit"
+                 return
+-            if self._agent_seconds() >= s.budget_s or time.monotonic() >= self.deadline:
++            if s.budget_s is not None and (self._agent_seconds() >= s.budget_s or time.monotonic() >= self.deadline):
+                 self.end = "time_limit"
+                 return
+             dropped = self.conv.trim()
+@@ -456,7 +465,9 @@
+ 
+     def _compaction_note(self, number: int, what: str) -> str:
+         """The line after a summary (or in place of one): where the episode stands, and what stayed."""
+-        where = f"reply {self.turns} of {self.s.max_turns}"
++        where = f"reply {self.turns}"
++        if self.s.max_turns is not None:
++            where += f" of {self.s.max_turns}"
+         try:
+             step, limit = self.session.step, self.session.step_limit
+         except Exception:  # noqa: BLE001 - a session without steps
+@@ -481,8 +492,10 @@
+         text = _clip(text.strip("\n") or "(no output)")
+         after = session.step
+         moved = after is not None and before is not None and after != before
+-        status = [f"step {after} of {session.step_limit}" if after is not None else "",
+-                  f"reply {self.turns} of {self.s.max_turns}"]
++        reply_status = f"reply {self.turns}"
++        if self.s.max_turns is not None:
++            reply_status += f" of {self.s.max_turns}"
++        status = [f"step {after} of {session.step_limit}" if after is not None else "", reply_status]
+         if result.restarted:
+             status.append("the Python session was restarted")
+         text += "\n— " + " · ".join(x for x in status if x)
+@@ -560,7 +573,8 @@
+ 
+     def _agent_seconds(self) -> float:
+         """Seconds since the episode opened, less what gateway failures took (given back up to one budget)."""
+-        return time.monotonic() - self.t_agent - min(self._lost_seconds(), self.s.budget_s)
++        budget = self.s.budget_s if self.s.budget_s is not None else float("inf")
++        return time.monotonic() - self.t_agent - min(self._lost_seconds(), budget)
+ 
+     def _settings_record(self) -> dict[str, Any]:
+         s = {f.name: getattr(self.s, f.name) for f in fields(self.s)}

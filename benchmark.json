@@ -1,0 +1,237 @@
+{
+  "name": "PEGS",
+  "format_version": 1,
+  "robot": "Franka Panda",
+  "simulator": "MuJoCo via FINEST",
+  "start": "tabletop, part at rest, gripper empty",
+  "clearance_units": "micrometers per side",
+  "control_interval_s": 0.02,
+  "formal_control_step_limit": 1800,
+  "formal_max_agent_replies": 40,
+  "formal_wall_seconds_limit": null,
+  "formal_agent_model": "gpt-6-astra",
+  "formal_agent_effort": "high",
+  "success": {
+    "evaluator": "stable_insertion_within_budget_v1",
+    "consecutive_steps": 30,
+    "physics_flags": "record separately"
+  },
+  "assets": [
+    {
+      "family": "circle",
+      "clearance_um_per_side": 100,
+      "asset_id": "mjfit_round16_radial100um",
+      "cohort": "main",
+      "mjcf": "assets/mjfit_round16_radial100um/mjfit_round16_radial100um.xml",
+      "metadata": "assets/mjfit_round16_radial100um/metadata.yaml",
+      "sha256": {
+        "assets/mjfit_round16_radial100um/metadata.yaml": "77afd442604c0622aae4c76cbd6c2835eccf1277c58aef436b8926ea6ec9b68b",
+        "assets/mjfit_round16_radial100um/mjfit_round16_radial100um.xml": "760695a6215ac86fd89f06e6dda3009f569635a0e342f9e7989ddeaa3e84c538"
+      }
+    },
+    {
+      "family": "circle",
+      "clearance_um_per_side": 20,
+      "asset_id": "mjfit_round16_radial20um",
+      "cohort": "main",
+      "mjcf": "assets/mjfit_round16_radial20um/mjfit_round16_radial20um.xml",
+      "metadata": "assets/mjfit_round16_radial20um/metadata.yaml",
+      "sha256": {
+        "assets/mjfit_round16_radial20um/metadata.yaml": "95238c34b25d561746ad73870b15594728998faa796c25d34ef181697902a476",
+        "assets/mjfit_round16_radial20um/mjfit_round16_radial20um.xml": "cbc8e34140bfe38bbd2c98265cdd3661fc31b7f920848e0d93ac5a21eaadcc4e"
+      }
+    },
+    {
+      "family": "square",
+      "clearance_um_per_side": 100,
+      "asset_id": "mjfit_square16_radial100um",
+      "cohort": "main",
+      "mjcf": "assets/mjfit_square16_radial100um/mjfit_square16_radial100um.xml",
+      "metadata": "assets/mjfit_square16_radial100um/metadata.yaml",
+      "sha256": {
+        "assets/mjfit_square16_radial100um/metadata.yaml": "e217478c93f75a454bec0513f3d41fdced3ffe91e30bf5c065fbc53ba39a75a3",
+        "assets/mjfit_square16_radial100um/mjfit_square16_radial100um.xml": "3aa7508ba7fc95f4a288cbfeee7dae41e65b290c1300e4f804008d53071ad976"
+      }
+    },
+    {
+      "family": "square",
+      "clearance_um_per_side": 20,
+      "asset_id": "mjfit_square16_radial20um",
+      "cohort": "main",
+      "mjcf": "assets/mjfit_square16_radial20um/mjfit_square16_radial20um.xml",
+      "metadata": "assets/mjfit_square16_radial20um/metadata.yaml",
+      "sha256": {
+        "assets/mjfit_square16_radial20um/metadata.yaml": "2a796aa79b6adf1e6b5c5f225904f2ca718dfef6b5496743f6f3f152e5b95f04",
+        "assets/mjfit_square16_radial20um/mjfit_square16_radial20um.xml": "59cddf6f423e36add8300dc4ff111b1bb1c2bda736c528d62e0f1451ee53a891"
+      }
+    },
+    {
+      "family": "triangle",
+      "clearance_um_per_side": 100,
+      "asset_id": "mjfit_triangle16_radial100um",
+      "cohort": "main",
+      "mjcf": "assets/mjfit_triangle16_radial100um/mjfit_triangle16_radial100um.xml",
+      "metadata": "assets/mjfit_triangle16_radial100um/metadata.yaml",
+      "sha256": {
+        "assets/mjfit_triangle16_radial100um/metadata.yaml": "e719666b0d4e89ddd5e4681cc1898a6740b2d452fa26438201e7f410496cacf8",
+        "assets/mjfit_triangle16_radial100um/mjfit_triangle16_radial100um.xml": "7c2bc3c3c02cab349532b0f685367b4bba82ce6e395907cfd7d668dc09023917"
+      }
+    },
+    {
+      "family": "triangle",
+      "clearance_um_per_side": 50,
+      "asset_id": "mjfit_triangle16_radial50um",
+      "cohort": "main",
+      "mjcf": "assets/mjfit_triangle16_radial50um/mjfit_triangle16_radial50um.xml",
+      "metadata": "assets/mjfit_triangle16_radial50um/metadata.yaml",
+      "sha256": {
+        "assets/mjfit_triangle16_radial50um/metadata.yaml": "b643322209c0e018d51a3848f80277f5319df3ce01ae7547dc6a861b0272f5e2",
+        "assets/mjfit_triangle16_radial50um/mjfit_triangle16_radial50um.xml": "4061fe6a2fcedb6812a4ef27015ae12e06cf70673553373a45f08f2edbc37a15"
+      }
+    },
+    {
+      "family": "pentagon",
+      "clearance_um_per_side": 100,
+      "asset_id": "mjfit_pentagon16_radial100um",
+      "cohort": "main",
+      "mjcf": "assets/mjfit_pentagon16_radial100um/mjfit_pentagon16_radial100um.xml",
+      "metadata": "assets/mjfit_pentagon16_radial100um/metadata.yaml",
+      "sha256": {
+        "assets/mjfit_pentagon16_radial100um/metadata.yaml": "85229feaf0f0ccb045389650eff01e18b365222e9d9a273e93caf07d3d878428",
+        "assets/mjfit_pentagon16_radial100um/mjfit_pentagon16_radial100um.xml": "2690462866fe311c100156cff111c2c41f4dc9c7cc5fee94a6e2b0fd5aaebf3d"
+      }
+    },
+    {
+      "family": "pentagon",
+      "clearance_um_per_side": 50,
+      "asset_id": "mjfit_pentagon16_radial50um",
+      "cohort": "main",
+      "mjcf": "assets/mjfit_pentagon16_radial50um/mjfit_pentagon16_radial50um.xml",
+      "metadata": "assets/mjfit_pentagon16_radial50um/metadata.yaml",
+      "sha256": {
+        "assets/mjfit_pentagon16_radial50um/metadata.yaml": "6c495cce6f4a89fbb1e35a6a4c021aca52999e28469d9507fed31bc07434273f",
+        "assets/mjfit_pentagon16_radial50um/mjfit_pentagon16_radial50um.xml": "13a640a8566fb4322ca924269db9168a2fbcbbbbbdd82748b843f6f51b0f7e8f"
+      }
+    },
+    {
+      "family": "octagon",
+      "clearance_um_per_side": 100,
+      "asset_id": "mjfit_octagon16_radial100um",
+      "cohort": "main",
+      "mjcf": "assets/mjfit_octagon16_radial100um/mjfit_octagon16_radial100um.xml",
+      "metadata": "assets/mjfit_octagon16_radial100um/metadata.yaml",
+      "sha256": {
+        "assets/mjfit_octagon16_radial100um/metadata.yaml": "28e5422b42c673932af3513ce68671d961f1b9e9582c2959fc8b9ad0d15e17d6",
+        "assets/mjfit_octagon16_radial100um/mjfit_octagon16_radial100um.xml": "49c4f7ad231ba2105aad8793276cd174646fcfa9d3f4310d892aa15af3fdfb73"
+      }
+    },
+    {
+      "family": "octagon",
+      "clearance_um_per_side": 50,
+      "asset_id": "mjfit_octagon16_radial50um",
+      "cohort": "main",
+      "mjcf": "assets/mjfit_octagon16_radial50um/mjfit_octagon16_radial50um.xml",
+      "metadata": "assets/mjfit_octagon16_radial50um/metadata.yaml",
+      "sha256": {
+        "assets/mjfit_octagon16_radial50um/metadata.yaml": "7cb010b2db8a9a9f66fece631ab6f39e98716ec3381bea2b7145bacd66be048c",
+        "assets/mjfit_octagon16_radial50um/mjfit_octagon16_radial50um.xml": "113cee3ad6280c49bc523cc14ee33c12840b38919fdda4fdb589bfa5633dab10"
+      }
+    },
+    {
+      "family": "usb_a",
+      "clearance_um_per_side": 100,
+      "asset_id": "mjfit_usb_a_v1",
+      "cohort": "main",
+      "mjcf": "assets/mjfit_usb_a_v1/mjfit_usb_a_v1.xml",
+      "metadata": "assets/mjfit_usb_a_v1/metadata.yaml",
+      "sha256": {
+        "assets/mjfit_usb_a_v1/metadata.yaml": "432245e5a3d36aaba1dd036da9737c8a429f2c05949fcbe6864a0612f1330c20",
+        "assets/mjfit_usb_a_v1/mjfit_usb_a_v1.xml": "94fe3deebb62a477438ac9c1103e8332145b929909c0522027fd565bb46052d6"
+      }
+    },
+    {
+      "family": "usb_a",
+      "clearance_um_per_side": 50,
+      "asset_id": "mjfit_usb_a_50um_v1",
+      "cohort": "main",
+      "mjcf": "assets/mjfit_usb_a_50um_v1/mjfit_usb_a_50um_v1.xml",
+      "metadata": "assets/mjfit_usb_a_50um_v1/metadata.yaml",
+      "sha256": {
+        "assets/mjfit_usb_a_50um_v1/metadata.yaml": "36f8f0b32d45384b0f8dfb0b78346710c34418f639cdd8ce6fa2fe795fb0411b",
+        "assets/mjfit_usb_a_50um_v1/mjfit_usb_a_50um_v1.xml": "54076d2fa717f58c392453f142b43b3c3a7d079115f9ac0d092a797ff9bac2c1"
+      }
+    },
+    {
+      "family": "usb_c",
+      "clearance_um_per_side": 50,
+      "asset_id": "mjfit_usb_c_v1",
+      "cohort": "main",
+      "mjcf": "assets/mjfit_usb_c_v1/mjfit_usb_c_v1.xml",
+      "metadata": "assets/mjfit_usb_c_v1/metadata.yaml",
+      "sha256": {
+        "assets/mjfit_usb_c_v1/metadata.yaml": "294ca80db4824756c86662249df773ccbf00833c1231328c7931630bce9d9b53",
+        "assets/mjfit_usb_c_v1/mjfit_usb_c_v1.xml": "f9a75362a806da25db56c894906f2a9419ee1f95d237c7bbbc8b540a45caf38c"
+      }
+    },
+    {
+      "family": "usb_c",
+      "clearance_um_per_side": 40,
+      "asset_id": "mjfit_usb_c_40um_v1",
+      "cohort": "main",
+      "mjcf": "assets/mjfit_usb_c_40um_v1/mjfit_usb_c_40um_v1.xml",
+      "metadata": "assets/mjfit_usb_c_40um_v1/metadata.yaml",
+      "sha256": {
+        "assets/mjfit_usb_c_40um_v1/metadata.yaml": "e7611aa1e2fd39425e8b2e3ebfe59007e756a66784e049ad18cdf061e2a1f466",
+        "assets/mjfit_usb_c_40um_v1/mjfit_usb_c_40um_v1.xml": "58da915d33c515af8c4c0e8c54ca21e81866f6785643359391cb8399e715036b"
+      }
+    },
+    {
+      "family": "hdmi",
+      "clearance_um_per_side": 80,
+      "asset_id": "mjfit_hdmi_v1",
+      "cohort": "main",
+      "mjcf": "assets/mjfit_hdmi_v1/mjfit_hdmi_v1.xml",
+      "metadata": "assets/mjfit_hdmi_v1/metadata.yaml",
+      "sha256": {
+        "assets/mjfit_hdmi_v1/metadata.yaml": "e99e9e3e124973343253f30826495b732aba40681cfd425b51a9238ef4e9f920",
+        "assets/mjfit_hdmi_v1/mjfit_hdmi_v1.xml": "0555f8d20410e83938b3353691c9f7ed9c22df70ed30f65689352b599c3e8a94"
+      }
+    },
+    {
+      "family": "hdmi",
+      "clearance_um_per_side": 40,
+      "asset_id": "mjfit_hdmi_40um_v1",
+      "cohort": "main",
+      "mjcf": "assets/mjfit_hdmi_40um_v1/mjfit_hdmi_40um_v1.xml",
+      "metadata": "assets/mjfit_hdmi_40um_v1/metadata.yaml",
+      "sha256": {
+        "assets/mjfit_hdmi_40um_v1/metadata.yaml": "50641179e379ab954e01a3c7e64b0d702d7e8b317c66ec63f8769207a927cf36",
+        "assets/mjfit_hdmi_40um_v1/mjfit_hdmi_40um_v1.xml": "541fda5109721117d10db366592a364bde58902f17fdb01134b990e1076cc75f"
+      }
+    },
+    {
+      "family": "rj45",
+      "clearance_um_per_side": 100,
+      "asset_id": "mjfit_rj45_v1",
+      "cohort": "optional",
+      "mjcf": "assets/mjfit_rj45_v1/mjfit_rj45_v1.xml",
+      "metadata": "assets/mjfit_rj45_v1/metadata.yaml",
+      "sha256": {
+        "assets/mjfit_rj45_v1/metadata.yaml": "96c00cc0dcf490000c9886f28645070fe70a530d68fd43c31bff16fc4e4bd04c",
+        "assets/mjfit_rj45_v1/mjfit_rj45_v1.xml": "a73bce2b445f3461f88deda7ce5d354e5b2c999dd8396bfb94d2cb521dfe6100"
+      }
+    },
+    {
+      "family": "rj45",
+      "clearance_um_per_side": 50,
+      "asset_id": "mjfit_rj45_50um_v1",
+      "cohort": "optional",
+      "mjcf": "assets/mjfit_rj45_50um_v1/mjfit_rj45_50um_v1.xml",
+      "metadata": "assets/mjfit_rj45_50um_v1/metadata.yaml",
+      "sha256": {
+        "assets/mjfit_rj45_50um_v1/metadata.yaml": "0c7c551b29c9b62e5c32b212c14600a3227a93751b8e2583e47164848cbb38ce",
+        "assets/mjfit_rj45_50um_v1/mjfit_rj45_50um_v1.xml": "f243ad776d9ac4ff7a5550bdfbfff2242de25694eef66a1ac8f548a0c689a9b7"
+      }
+    }
+  ]
+}

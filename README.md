@@ -1,0 +1,49 @@
+# PEGS
+
+PEGS is a simulated tabletop benchmark for precision peg and connector insertion. A Franka Panda starts with an empty gripper and the part resting on the table. An episode begins before grasping and covers pickup, transport, alignment and insertion. The mating geometry and per-side clearance specify the difficulty of the fit. Clearance describes the parts.
+
+PEGS uses the Panda tabletop simulation and perception setup from FINEST, with PEGS-specific tabletop resets, task profiles, and collision assets generated or adapted with mjfit. The checked-in MJCF and asset metadata define the instances shipped here. The external projects document the simulator and geometry generator. [FINEST](https://awilekong.github.io/FINEST/) · [mjfit](https://github.com/younghyopark/mjfit)
+
+![PEGS scene and a complete tabletop-to-insertion episode](docs/pegs-overview.png)
+
+## Tasks
+
+| Part family | Loose clearance per side (µm) | Tight clearance per side (µm) | Evaluation status |
+|---|---:|---:|---|
+| Round peg | 100 | 20 | Main suite |
+| Square peg | 100 | 20 | Main suite |
+| Triangular peg | 100 | 50 | Main suite |
+| Pentagonal peg | 100 | 50 | Main suite |
+| Octagonal peg | 100 | 50 | Main suite |
+| USB-A | 100 | 50 | Main suite |
+| USB-C | 50 | 40 | Main suite |
+| HDMI | 80 | 40 | Main suite |
+| RJ45 | 100 | 50 | Asset available, main evaluation paused |
+
+The main suite has **8 part families and 16 clearance settings**. RJ45 is supplied as an extension. The USB-C and HDMI settings preserve the dimensions of the actual evaluated assets. The benchmark version should be changed if the fixture, reset or contact model changes.
+
+## Evaluation
+
+The common comparison uses one tabletop episode per fixed test seed. The goal is a stable full insertion within **1,800 control steps** at **20 ms per control step**. The common VLM configuration is GPT-6 Astra high with up to **40 model replies** and measured wall-clock time. Each method uses its declared observation and tool interface. Ground-truth geometry and the success checker are accessible to the evaluator alone.
+
+A success is recorded the first time the part satisfies the task-specific insertion checks for **30 consecutive control steps** within the budget. For keyed parts, the evaluator checks orientation as well as seating. A historical acceleration or contact anomaly is recorded separately from the success flag. Invalid or unavailable evidence is recorded with its reason. Task budgets and cutoffs apply identically to all methods in the same experiment.
+
+For comparison, record success, first confirmed success step, actual control steps, model replies, end-to-end wall time, action execution time and executor token use. End-to-end wall time includes model inference. Tool actions count toward the same simulation budget.
+
+## Seed splits
+
+- [`splits/paired_test.tsv`](splits/paired_test.tsv) contains 10 fixed layouts per main setting, 160 in total. The cohort was selected using historical results from our framework. It supports a paired comparison on those layouts and should be labeled as a selected cohort in any report.
+- [`splits/hexashell_learning.tsv`](splits/hexashell_learning.tsv) contains 3 reset-verified learning layouts per setting, 48 in total. For each family, both clearances are excluded when checking overlap with the paired test split.
+- [`splits/ablation.tsv`](splits/ablation.tsv) contains the existing 10 matched layouts for each of the 8 tight settings. The four variants use the same initial-state hashes. The small seed differences from the main split are intentional and documented in the experiment plan.
+
+## Repository contents
+
+- `assets/` contains the exact part and fixture MJCF and metadata staged from the experiment checkout.
+- [`benchmark.json`](benchmark.json) maps task settings to assets and records the benchmark controls.
+- `evaluation/` contains the shared stable-insertion evaluator.
+- `adapters/` contains the HexaShell and Astra tabletop adapter sources from the experiment checkout.
+- [`docs/hexashell-handoff.md`](docs/hexashell-handoff.md) gives the launch, resume, and result-return instructions for the HexaShell operator.
+- [`docs/experiments.md`](docs/experiments.md) tracks the experiments, how to run them and how to report them.
+- [`docs/reproduction.md`](docs/reproduction.md) records dependency versions, the existing simulator integration and the remaining migration work for a standalone release.
+
+Check the staged assets, metadata and split consistency with `python3 scripts/validate_bundle.py`. Running full episodes currently uses the FINEST tabletop integration from Agent_Robo. Follow the reproduction document for the existing entry points and the expected standalone release checks.

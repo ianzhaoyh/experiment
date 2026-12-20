@@ -1,0 +1,91 @@
+schema_version: '0.3'
+asset_id: mjfit_round16_radial20um
+shape: circle
+family: circular
+yaw_symmetry_order: 0
+clearance_mm: 0.02
+clearance_exported_m: 1.9999999999999998e-05
+peg_grip_width_m: 0.015960000000000002
+rl_insertion_depth_m: 0.015
+socket_fixed_body: true
+socket_wall_height_mm: 15.0
+names:
+  peg_body: mjfit_peg
+  socket_body: mjfit_plate
+  peg_collision_geom: mjfit_peg_profile
+  socket_bottom_contact_geom: mjfit_plate_foot_0
+  grasp_site: mjfit_grasp
+  tip_site: mjfit_tip
+  socket_entry_site: mjfit_entry
+  socket_bottom_site: mjfit_exit
+  peg_joint: mjfit_free
+  peg_collision_geoms:
+  - mjfit_peg_profile
+  peg_profile_geoms:
+  - mjfit_peg_profile
+  socket_wall_geoms:
+  - mjfit_wall_0
+  - mjfit_wall_1
+  - mjfit_wall_2
+  - mjfit_wall_3
+  - mjfit_wall_4
+  - mjfit_wall_5
+  - mjfit_wall_6
+  - mjfit_wall_7
+  - mjfit_wall_8
+  - mjfit_wall_9
+  - mjfit_wall_10
+  - mjfit_wall_11
+  - mjfit_wall_12
+  - mjfit_wall_13
+  - mjfit_wall_14
+  - mjfit_wall_15
+  - mjfit_wall_16
+  - mjfit_wall_17
+  - mjfit_wall_18
+  - mjfit_wall_19
+  - mjfit_wall_20
+  - mjfit_wall_21
+  - mjfit_wall_22
+  - mjfit_wall_23
+  - mjfit_wall_24
+  - mjfit_wall_25
+  - mjfit_wall_26
+  - mjfit_wall_27
+  - mjfit_wall_28
+  - mjfit_wall_29
+  - mjfit_wall_30
+  - mjfit_wall_31
+  socket_profile_geoms:
+  - mjfit_wall_0
+  - mjfit_wall_1
+  - mjfit_wall_2
+  - mjfit_wall_3
+  - mjfit_wall_4
+  - mjfit_wall_5
+  - mjfit_wall_6
+  - mjfit_wall_7
+  - mjfit_wall_8
+  - mjfit_wall_9
+  - mjfit_wall_10
+  - mjfit_wall_11
+  - mjfit_wall_12
+  - mjfit_wall_13
+  - mjfit_wall_14
+  - mjfit_wall_15
+  - mjfit_wall_16
+  - mjfit_wall_17
+  - mjfit_wall_18
+  - mjfit_wall_19
+  - mjfit_wall_20
+  - mjfit_wall_21
+  - mjfit_wall_22
+  - mjfit_wall_23
+  - mjfit_wall_24
+  - mjfit_wall_25
+  - mjfit_wall_26
+  - mjfit_wall_27
+  - mjfit_wall_28
+  - mjfit_wall_29
+  - mjfit_wall_30
+  - mjfit_wall_31

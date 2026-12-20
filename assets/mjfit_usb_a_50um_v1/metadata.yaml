@@ -1,0 +1,67 @@
+schema_version: '0.3'
+asset_id: mjfit_usb_a_50um_v1
+shape: mjfit_usb_a_50um
+family: regular_polygon
+source: mjfit usb_a.yaml (unchanged)
+yaw_symmetry_order: 1
+phase_tolerance_deg: 0.4822
+clearance_mm: 0.049999999999999996
+clearance_exported_m: 4.9999999999999996e-05
+peg_grip_width_m: 0.0083
+rl_insertion_depth_m: 0.005
+socket_fixed_body: true
+socket_wall_height_mm: 5.0
+plate_thickness_m: 0.005
+peg_length_m: 0.012
+handle_height_m: 0.02
+plate_size_m: 0.03
+lift_m: 0.003
+island_recess_m: 0.0015
+hole:
+  type: rect
+  width: 0.012
+  height: 0.0045
+islands:
+- type: rect
+  width: 0.008
+  height: 0.0015
+  center:
+  - 0.0
+  - 0.001
+names:
+  peg_body: mjfit_usb_a_50um_v1_peg
+  socket_body: mjfit_usb_a_50um_v1_socket
+  peg_joint: mjfit_usb_a_50um_v1_peg_joint
+  grasp_site: mjfit_usb_a_50um_v1_grasp
+  tip_site: mjfit_usb_a_50um_v1_tip
+  socket_entry_site: mjfit_usb_a_50um_v1_entry
+  socket_bottom_site: mjfit_usb_a_50um_v1_exit
+  socket_bottom_contact_geom: mjfit_usb_a_50um_v1_foot_0
+  peg_collision_geom: mjfit_usb_a_50um_v1_peg_peg_ring_0
+  peg_collision_geoms:
+  - mjfit_usb_a_50um_v1_peg_peg_ring_0
+  - mjfit_usb_a_50um_v1_peg_peg_ring_1
+  - mjfit_usb_a_50um_v1_peg_peg_ring_2
+  - mjfit_usb_a_50um_v1_peg_peg_ring_3
+  - mjfit_usb_a_50um_v1_peg_peg_ring_4
+  - mjfit_usb_a_50um_v1_peg_peg_ring_5
+  - mjfit_usb_a_50um_v1_peg_peg_ring_6
+  - mjfit_usb_a_50um_v1_peg_peg_ring_7
+  - mjfit_usb_a_50um_v1_peg_peg_back_0
+  - mjfit_usb_a_50um_v1_peg_handle_0
+  peg_profile_geoms:
+  - mjfit_usb_a_50um_v1_peg_peg_ring_0
+  - mjfit_usb_a_50um_v1_peg_peg_ring_1
+  - mjfit_usb_a_50um_v1_peg_peg_ring_2
+  - mjfit_usb_a_50um_v1_peg_peg_ring_3
+  - mjfit_usb_a_50um_v1_peg_peg_ring_4
+  - mjfit_usb_a_50um_v1_peg_peg_ring_5
+  - mjfit_usb_a_50um_v1_peg_peg_ring_6
+  - mjfit_usb_a_50um_v1_peg_peg_ring_7
+  socket_wall_geoms: &id001
+  - mjfit_usb_a_50um_v1_plate_plate_0
+  - mjfit_usb_a_50um_v1_plate_plate_1
+  - mjfit_usb_a_50um_v1_plate_plate_2
+  - mjfit_usb_a_50um_v1_plate_plate_3
+  - mjfit_usb_a_50um_v1_plate_island_0
+  socket_profile_geoms: *id001

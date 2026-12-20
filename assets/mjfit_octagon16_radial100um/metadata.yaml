@@ -1,0 +1,44 @@
+schema_version: '0.3'
+asset_id: mjfit_octagon16_radial100um
+shape: octagon
+family: regular_polygon
+yaw_symmetry_order: 8
+phase_tolerance_deg: 1.8211114413294693
+clearance_mm: 0.1
+clearance_exported_m: 9.999999999999999e-05
+peg_grip_width_m: 0.017101796764619828
+rl_insertion_depth_m: 0.015
+socket_fixed_body: true
+socket_wall_height_mm: 15.0
+names:
+  peg_body: mjfit_peg
+  socket_body: mjfit_plate
+  peg_collision_geom: mjfit_peg_profile
+  socket_bottom_contact_geom: mjfit_plate_foot_0
+  grasp_site: mjfit_grasp
+  tip_site: mjfit_tip
+  socket_entry_site: mjfit_entry
+  socket_bottom_site: mjfit_exit
+  peg_joint: mjfit_free
+  peg_collision_geoms:
+  - mjfit_peg_profile
+  peg_profile_geoms:
+  - mjfit_peg_profile
+  socket_wall_geoms:
+  - mjfit_wall_0
+  - mjfit_wall_1
+  - mjfit_wall_2
+  - mjfit_wall_3
+  - mjfit_wall_4
+  - mjfit_wall_5
+  - mjfit_wall_6
+  - mjfit_wall_7
+  socket_profile_geoms:
+  - mjfit_wall_0
+  - mjfit_wall_1
+  - mjfit_wall_2
+  - mjfit_wall_3
+  - mjfit_wall_4
+  - mjfit_wall_5
+  - mjfit_wall_6
+  - mjfit_wall_7

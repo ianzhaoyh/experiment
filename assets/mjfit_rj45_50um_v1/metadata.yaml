@@ -1,0 +1,78 @@
+schema_version: '0.3'
+asset_id: mjfit_rj45_50um_v1
+shape: mjfit_rj45_50um
+family: regular_polygon
+source: mjfit rj45.yaml (unchanged)
+yaw_symmetry_order: 1
+phase_tolerance_deg: 0.4959
+clearance_mm: 0.049999999999999996
+clearance_exported_m: 4.9999999999999996e-05
+peg_grip_width_m: 0.0103
+rl_insertion_depth_m: 0.008
+socket_fixed_body: true
+socket_wall_height_mm: 8.0
+plate_thickness_m: 0.008
+peg_length_m: 0.016
+handle_height_m: 0.015
+plate_size_m: 0.03
+lift_m: 0.003
+island_recess_m: 0.0
+hole:
+  type: polygon
+  vertices:
+  - - -0.00584
+    - -0.00325
+  - - 0.00584
+    - -0.00325
+  - - 0.00584
+    - 0.00325
+  - - 0.0015
+    - 0.00325
+  - - 0.0015
+    - 0.00225
+  - - -0.0015
+    - 0.00225
+  - - -0.0015
+    - 0.00325
+  - - -0.00584
+    - 0.00325
+islands: []
+names:
+  peg_body: mjfit_rj45_50um_v1_peg
+  socket_body: mjfit_rj45_50um_v1_socket
+  peg_joint: mjfit_rj45_50um_v1_peg_joint
+  grasp_site: mjfit_rj45_50um_v1_grasp
+  tip_site: mjfit_rj45_50um_v1_tip
+  socket_entry_site: mjfit_rj45_50um_v1_entry
+  socket_bottom_site: mjfit_rj45_50um_v1_exit
+  socket_bottom_contact_geom: mjfit_rj45_50um_v1_foot_0
+  peg_collision_geom: mjfit_rj45_50um_v1_peg_peg_0
+  peg_collision_geoms:
+  - mjfit_rj45_50um_v1_peg_peg_0
+  - mjfit_rj45_50um_v1_peg_peg_1
+  - mjfit_rj45_50um_v1_peg_peg_2
+  - mjfit_rj45_50um_v1_peg_peg_3
+  - mjfit_rj45_50um_v1_peg_peg_4
+  - mjfit_rj45_50um_v1_peg_peg_5
+  - mjfit_rj45_50um_v1_peg_handle_0
+  peg_profile_geoms:
+  - mjfit_rj45_50um_v1_peg_peg_0
+  - mjfit_rj45_50um_v1_peg_peg_1
+  - mjfit_rj45_50um_v1_peg_peg_2
+  - mjfit_rj45_50um_v1_peg_peg_3
+  - mjfit_rj45_50um_v1_peg_peg_4
+  - mjfit_rj45_50um_v1_peg_peg_5
+  socket_wall_geoms: &id001
+  - mjfit_rj45_50um_v1_plate_plate_0
+  - mjfit_rj45_50um_v1_plate_plate_1
+  - mjfit_rj45_50um_v1_plate_plate_2
+  - mjfit_rj45_50um_v1_plate_plate_3
+  - mjfit_rj45_50um_v1_plate_plate_4
+  - mjfit_rj45_50um_v1_plate_plate_5
+  - mjfit_rj45_50um_v1_plate_plate_6
+  - mjfit_rj45_50um_v1_plate_plate_7
+  - mjfit_rj45_50um_v1_plate_plate_8
+  - mjfit_rj45_50um_v1_plate_plate_9
+  - mjfit_rj45_50um_v1_plate_plate_10
+  - mjfit_rj45_50um_v1_plate_plate_11
+  socket_profile_geoms: *id001
