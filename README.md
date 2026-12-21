@@ -4,7 +4,16 @@ PEGS is a simulated tabletop benchmark for precision peg and connector insertion
 
 PEGS uses the Panda tabletop simulation and perception setup from FINEST, with PEGS-specific tabletop resets, task profiles, and collision assets generated or adapted with mjfit. The checked-in MJCF and asset metadata define the instances shipped here. The external projects document the simulator and geometry generator. [FINEST](https://awilekong.github.io/FINEST/) · [mjfit](https://github.com/younghyopark/mjfit)
 
-Running the comparison for us? Start with the [two-baseline operator handoff](docs/start-here.md).
+The clone includes the simulator snapshot, the PEGS assets and the fixed seed splits. To install the simulator and download the two pinned baseline checkouts on a Linux host, run the following after installing Python 3.11, Git, uv and Node 22 (at least 22.19).
+
+```bash
+git clone https://github.com/ianzhaoyh/experiment.git
+cd experiment
+bash scripts/setup.sh
+bash scripts/pegs_python.sh verify-layouts splits/paired_test.tsv --one-per-setting
+```
+
+Follow the [two-baseline operator handoff](docs/start-here.md) for camera checks, model login and assigned episodes.
 
 ![PEGS scene and a complete tabletop-to-insertion episode](docs/pegs-overview.png)
 
@@ -40,6 +49,7 @@ For comparison, record success, first confirmed success step, actual control ste
 
 ## Repository contents
 
+- [`simulator/`](simulator/) contains the bundled source snapshot and the tabletop station.
 - `assets/` contains the exact part and fixture MJCF and metadata staged from the experiment checkout.
 - [`benchmark.json`](benchmark.json) maps task settings to assets and records the benchmark controls.
 - `evaluation/` contains the shared stable-insertion evaluator.
@@ -51,4 +61,4 @@ For comparison, record success, first confirmed success step, actual control ste
 - [`docs/experiments.md`](docs/experiments.md) tracks the experiments, how to run them and how to report them.
 - [`docs/reproduction.md`](docs/reproduction.md) records dependency versions, the existing simulator integration and the remaining migration work for a standalone release.
 
-Check the staged assets, metadata and split consistency with `python3 scripts/validate_bundle.py`. Running full episodes currently uses the FINEST tabletop integration from Agent_Robo. Follow the reproduction document for the existing entry points and the expected standalone release checks.
+Check the staged assets, metadata and split consistency with `python3 scripts/validate_bundle.py`. Run the simulator and camera checks before starting model calls. The reproduction guide records the source revisions and operating setup.

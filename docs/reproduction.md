@@ -21,23 +21,21 @@ A seed specifies the reset procedure. The fixture and simulator configuration al
 
 ## Simulator environment
 
-The tested integration uses the experiment owner's Agent_Robo station snapshot plus the pinned FINEST and mjfit checkouts. Request access to this snapshot for a new installation. The recorded Agent_Robo Git revision alone may be missing the local tabletop modifications. The needed scene modules are `tools/mjfit_astra_direct.py`, `tools/mjfit_contact_bc.py`, `tools/mjfit_connectors.py` and their imports from `geodirect_finest` and FINEST. Use the recorded asset generation environment and check the initial states before testing.
+The repository bundles the runtime subset extracted from Agent_Robo under `simulator/station/`, the frozen peg and connector assets, and exact FINEST and mjfit source snapshots in `simulator/finest-mjfit.tar.gz`. Upstream source notices are included. The clone can construct and reset the simulator using these sources.
 
-Set these paths in the simulator shell. Apply the HexaShell patch and install the prompt using the [HexaShell guide](hexashell-handoff.md#setup-and-offline-checks). Install MuJoCo 3.4.0 and the simulator dependencies in the station interpreter, including SciPy, NumPy and OpenCV. The existing UMN1 installation already has the station interpreter and dependencies.
+On Linux, install Python 3.11 with venv support, Git, uv and Node 22.19 or later in the Node 22 line. Setup verifies the source archive, extracts it under `.pegs-deps/`, downloads HexaShell and ORA at the revisions above, and installs each interpreter environment. Use `bash scripts/setup.sh --sim-only` to prepare the simulator and HexaShell without installing ORA.
 
 ```bash
-export PEGS_SIM_PYTHON=/path/to/pegs-venv/bin/python
-export AGENT_ROBO=/path/to/Agent_Robo
-export FINEST_ROOT=/path/to/FINEST
-export MJFIT_ROOT=/path/to/mjfit
-export HEXASHELL_ROOT=/path/to/HexaShell
-export PEGS_SIM_PATH="$AGENT_ROBO/tools:$AGENT_ROBO:$FINEST_ROOT:$HEXASHELL_ROOT"
-export MUJOCO_GL=egl FINEST_PHYSICS=finest FINEST_NOVISIT=0 FINEST_SAMPLE_T=0
+bash scripts/setup.sh
+source scripts/pegs_env.sh
+bash scripts/pegs_python.sh verify-layouts splits/paired_test.tsv splits/hexashell_learning.tsv
 bash scripts/pegs_python.sh verify splits/paired_test.tsv
 ```
 
-Use the allocated GPU and the site's booking and thread rules. Send temporary files and results to the approved data volume. For an already deployed experiment, the original UMN1 run directory is `results/hexashell_pegs_circle20_20261220/` under Agent_Robo. Its `run_learning_complete.sh` and `run_roster.sh` remain available for HexaShell. The public scripts should use the same station and frozen split. On a separate ORA simulator host set `PEGS_ORA_SOURCE` to the pinned ORA checkout and follow the [worker instructions](ora-handoff.md#remote-simulator).
+The first check validates all 208 formal and learning initial states with no renderer. Add `--one-per-setting` for a quicker check. The second check exercises both RGB-D cameras and a control step in each setting. It requires a working MuJoCo renderer. For GPU rendering, use the site's allocation and EGL configuration. The setup step also checks the shipped assets and seed splits.
 
-The bundle checks the exact saved asset bytes and split relationships. The cross-machine smoke test checks one fixed initial state per setting with the actual station. After that, the launcher still checks the stored initial state for every episode. The complete simulator dependency environment is supplied separately through Agent_Robo.
+Operators who already have the pinned baseline checkouts can set `HEXASHELL_ROOT` and `PEGS_ORA_SOURCE` before running setup. Existing simulator installations can supply `PEGS_SIM_PYTHON`, `PEGS_SIM_PATH`, `FINEST_ROOT`, and `MJFIT_ROOT` explicitly. On a separate ORA simulator host use the same repository and follow the [worker instructions](ora-handoff.md#remote-simulator).
+
+Use the allocated GPU and the site's booking and thread rules. Send temporary files and results to the approved data volume. The historic UMN1 runner is still in `results/hexashell_pegs_circle20_20261220/` under Agent_Robo.
 
 The archive figures describe their recorded protocol. The PEGS formal comparison targets 1,800 control steps and at most 40 model replies with no evaluation wall cap. Historical peg results at 1,100 steps and runs with an older reply allowance require explicit labeling when reused.

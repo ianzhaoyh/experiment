@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-mode=${1:?Choose ora, hexashell, distill, verify or replay}
+source "$repo/scripts/pegs_env.sh"
+mode=${1:?Choose ora, hexashell, distill, verify, verify-layouts or replay}
 shift
-: "${PEGS_SIM_PYTHON:?Set PEGS_SIM_PYTHON to the PEGS simulator interpreter}"
-: "${PEGS_SIM_PATH:?Set PEGS_SIM_PATH to the experiment station, FINEST and pinned HexaShell sources}"
+[[ -x "$PEGS_SIM_PYTHON" ]] || { printf 'Run bash scripts/setup.sh to install the simulator.\n' >&2; exit 1; }
 export PYTHONPATH="$repo/adapters/hexashell:$repo/evaluation:$PEGS_SIM_PATH"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 export MUJOCO_GL=${MUJOCO_GL:-egl}
@@ -17,6 +17,8 @@ case "$mode" in
     hexashell) script="$repo/adapters/hexashell/pegs_session.py" ;;
     distill) script="$repo/adapters/hexashell/distill_learning_skill.py" ;;
     verify) script="$repo/adapters/hexashell/check_adapter.py" ;;
+    verify-layouts) export MUJOCO_GL=disable
+        script="$repo/simulator/verify_layouts.py" ;;
     replay) script="$repo/adapters/hexashell/render_replay.py" ;;
     *) printf 'Unknown mode %s\n' "$mode" >&2; exit 2 ;;
 esac

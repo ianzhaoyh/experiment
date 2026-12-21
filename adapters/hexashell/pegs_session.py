@@ -20,8 +20,7 @@ from hexashell.errors import Refused
 from hexashell.runtime import episode
 from hexashell.runtime.session import Session
 from mjfit_astra_direct import TASK, benchmark_station_type
-from mjfit_contact_bc import configure_actions
-from mjfit_connectors import configure, station_type, task_name
+from mjfit_connectors import station_type, task_name
 from pegs_model import api_settings, model_transport
 from pegs_scoring import scored_station
 
@@ -40,11 +39,9 @@ PARTS = {"circle": ("round peg", 100, 20), "square": ("square peg", 100, 20),
 def create_station(family, clearance, budget):
     if family in {"usb_a", "usb_c", "hdmi"}:
         case = family if clearance == PARTS[family][1] else f"{family}_{clearance}um"
-        configure(case, near_contact=True)
         cls, task = station_type(case), task_name(case)
     else:
         case = None
-        configure_actions(clearance, shape=family)
         cls, task = benchmark_station_type(clearance, budget, shape=family), TASK
     station = scored_station(cls, budget, case)
     return station(task, grasp_then_insert=True, grasp_budget=budget, render=False), case

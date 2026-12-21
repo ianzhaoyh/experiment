@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -112,8 +113,10 @@ def main():
     parser.add_argument("--seed", type=int)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--skills", type=Path)
-    parser.add_argument("--ora-root", type=lambda path: Path(path).resolve())
-    parser.add_argument("--node", type=lambda path: Path(path).resolve())
+    parser.add_argument("--ora-root", type=lambda path: Path(path).resolve(),
+                        default=os.environ.get("PEGS_ORA_SOURCE", str(REPO / ".pegs-deps/ORA")))
+    parser.add_argument("--node", type=lambda path: Path(path).resolve(),
+                        default=os.environ.get("PEGS_NODE") or shutil.which("node"))
     parser.add_argument("--worker-command")
     parser.add_argument("--remote-result-root")
     parser.add_argument("--dry-run", action="store_true")
@@ -130,8 +133,8 @@ def main():
         for row in selected:
             print(json.dumps({"method": args.method, "stage": args.stage, **row}))
         return
-    if args.method == "ora" and (not args.ora_root or not args.node):
-        parser.error("Set the pinned ORA root and the Node path")
+    if args.method == "ora" and (not (args.ora_root / ".venv/bin/python").is_file() or not args.node):
+        parser.error("Run bash scripts/setup.sh or supply the pinned ORA environment and Node executable")
     if args.method == "hexashell" and args.stage == "test" and not args.skills:
         parser.error("Provide the frozen HexaShell skills directory")
 

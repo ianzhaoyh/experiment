@@ -7,15 +7,12 @@ Run [HexaShell](https://github.com/HexaFuture/HexaShell) at revision `11d48444ca
 Prepare [the simulator environment](reproduction.md#simulator-environment). Choose [Codex CLI or an OpenAI-compatible API](model-transport.md). For Codex CLI, sign in on the same host as the HexaShell process. Set `HEXA_CODEX_BIN` to the executable and `HEXA_CODEX_LOGIN` to the auth file for the operator's own authorized Codex login. Set `HEXA_CODEX_STATE_ROOT` to a private directory on the permitted data disk, with mode 700. The Codex adapter creates an ephemeral per-episode workspace and uses that login in place. The native HTTP route uses the API environment variables and supports the same learning, skill and paired-test stages.
 
 ```bash
-git clone https://github.com/HexaFuture/HexaShell.git /path/to/HexaShell
-git -C /path/to/HexaShell checkout 11d48444ca8a09413cb03fe9d6e2521d3e1e8fa3
-git -C /path/to/HexaShell apply "$PWD/adapters/hexashell/hexashell-step-only.patch"
-mkdir -p /path/to/HexaShell/prompts/pegs_learn
-cp adapters/hexashell/environment.md /path/to/HexaShell/prompts/pegs_learn/01_environment.md
+bash scripts/setup.sh --sim-only
+source scripts/pegs_env.sh
 bash scripts/pegs_python.sh verify splits/paired_test.tsv
 ```
 
-Keep the patched HexaShell checkout on `PEGS_SIM_PATH`. This is also the controller dependency for the ORA worker. The developer's working UMN1 deployment already has the PEGS prompt, patched checkout and simulator dependencies.
+Setup downloads HexaShell, applies the budget and thread patch, and installs the PEGS prompt. The patched checkout also supplies the shared simulator interface used by the ORA worker.
 
 ## Learning and skill freeze
 

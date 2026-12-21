@@ -7,11 +7,11 @@ Run **HexaShell** and **ORA (Open Robot-Use Agents)**. Both are agent baselines.
 | [HexaShell](hexashell-handoff.md) | Front and wrist RGB-D, camera calibration, robot state and HexaShell's Python robot interface | 48 learning episodes, three per setting. Freeze one skill per setting. | 160 |
 | [ORA](ora-handoff.md) | ORA's official Pi agent loop, robot manual, RGB-D geometry and view tools, and explicit Cartesian pose and gripper commands | Start each episode with fresh context and the released ORA tool surface. | 160 |
 
-Both use the same 16 settings and ten test layouts per setting from [the fixed test split](../splits/paired_test.tsv). RJ45 is outside this round. Follow [the simulator setup](reproduction.md) and [choose Codex CLI or an HTTP API](model-transport.md) first. The release includes the benchmark assets, adapter sources, scoring code, and launch scripts. The compatible Agent_Robo experiment checkout is a prerequisite. Ask the experiment owner for access to the station snapshot used to generate the hashes.
+Both use the same 16 settings and ten test layouts per setting from [the fixed test split](../splits/paired_test.tsv). RJ45 is outside this round. Follow [the simulator setup](reproduction.md) and [choose Codex CLI or an HTTP API](model-transport.md) first. The clone includes the verified tabletop station, FINEST and mjfit snapshots, the assets, and both baseline adapters. Run `bash scripts/setup.sh` from the repository root to extract the simulator and download the pinned HexaShell and ORA checkouts.
 
 ## Before spending model quota
 
-1. Run `python3 scripts/validate_bundle.py` from the repository root.
+1. From the repository root run `bash scripts/setup.sh` and `bash scripts/pegs_python.sh verify-layouts splits/paired_test.tsv --one-per-setting`. Both are offline with respect to model calls. Setup downloads the two baseline repositories and dependencies.
 2. On the simulator host, run `bash scripts/pegs_python.sh verify splits/paired_test.tsv` with the station environment loaded. It opens one test seed for each setting, verifies both RGB-D streams and the initial-state SHA-256, and checks an actual simulator control step without inference.
 3. Run the first assigned episode for each method. Confirm that it receives Astra replies and produces a complete result. A completed episode can score failure.
 4. After the smoke tests, run only the assigned tasks or run the full split if assigned. The same command resumes from the existing completion files. Use a distinct output root per operator when splitting work across hosts.

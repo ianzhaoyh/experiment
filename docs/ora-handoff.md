@@ -6,17 +6,14 @@ This baseline uses the official ORA Pi tool loop from [fast-rua/ORA](https://git
 
 This host needs Git, [uv](https://docs.astral.sh/uv/), and the Node 22.24.0 installation used in the pilot. Choose a [signed-in Codex CLI or OpenAI-compatible API](model-transport.md) with GPT-6 Astra access. The models are selected by the runner. The local Codex bridge listens only on loopback and runs read-only ephemeral Codex requests. ORA keeps the episode context and executes any valid robot tool calls. The model receives simulation observations and the task. Keep account files out of the repository.
 
-From the experiment checkout, install the pinned ORA environment.
+From the experiment checkout, install the pinned sources and model host environment.
 
 ```bash
-git clone https://github.com/fast-rua/ORA.git /path/to/ORA
-git -C /path/to/ORA checkout ccd1801ebec262ad5764af163519c14260c943a4
-(cd /path/to/ORA && uv sync --locked && npm ci --prefix ora-pi)
-export PEGS_ORA_SOURCE=/path/to/ORA
-export PEGS_NODE=/path/to/node22/bin/node
+bash scripts/setup.sh
+source scripts/pegs_env.sh
 ```
 
-Use this Node release for `npm ci` and the runner. Verify with `"$PEGS_NODE" --version`.
+The ORA checkout is installed under `.pegs-deps/ORA`. Set `PEGS_ORA_SOURCE` to reuse your own checkout at the same revision. The runner uses Node from PATH or from `PEGS_NODE`.
 
 For a one-machine run, load [the simulator environment](reproduction.md#simulator-environment) in the same shell. For separate model and simulator hosts, clone the same `experiment` revision on both. Follow the [worker setup](#remote-simulator). Use a valid allocation for GPU rendering.
 
@@ -26,7 +23,6 @@ Use the round peg pilot's seed first. The pilot counts as an ordinary tabletop t
 
 ```bash
 python3 scripts/run_baseline.py ora test \
-  --ora-root "$PEGS_ORA_SOURCE" --node "$PEGS_NODE" \
   --family circle --clearance 100 --seed 744101 --out /path/to/pegs-results
 ```
 
