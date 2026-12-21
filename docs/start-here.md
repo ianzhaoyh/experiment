@@ -7,7 +7,7 @@ Run **HexaShell** and **ORA (Open Robot-Use Agents)**. Both are agent baselines.
 | [HexaShell](hexashell-handoff.md) | Front and wrist RGB-D, camera calibration, robot state and HexaShell's Python robot interface | 48 learning episodes, three per setting. Freeze one skill per setting. | 160 |
 | [ORA](ora-handoff.md) | ORA's official Pi agent loop, robot manual, RGB-D geometry and view tools, and explicit Cartesian pose and gripper commands | Start each episode with fresh context and the released ORA tool surface. | 160 |
 
-Both use the same 16 settings and ten test layouts per setting from [the fixed test split](../splits/paired_test.tsv). RJ45 is outside this round. Follow [the simulator setup](reproduction.md) first. The release includes the benchmark assets, adapter sources, scoring code, and launch scripts. The compatible Agent_Robo experiment checkout is a prerequisite. Ask the experiment owner for access to the station snapshot used to generate the hashes.
+Both use the same 16 settings and ten test layouts per setting from [the fixed test split](../splits/paired_test.tsv). RJ45 is outside this round. Follow [the simulator setup](reproduction.md) and [choose Codex CLI or an HTTP API](model-transport.md) first. The release includes the benchmark assets, adapter sources, scoring code, and launch scripts. The compatible Agent_Robo experiment checkout is a prerequisite. Ask the experiment owner for access to the station snapshot used to generate the hashes.
 
 ## Before spending model quota
 
@@ -26,4 +26,4 @@ The TSV binds each part, clearance and seed to the initial state hash. Record mi
 
 Provide the run output directories or an archive, with the method and stage named. Keep each `metrics.json`, the underlying result and model/tool trace, and the replay trajectory when available. Include the frozen HexaShell skills and provenance JSON. Return the software revisions, model/model effort, adapter checkout revision and any infrastructure interruptions. The experiment owner will update the existing PEGS main workbook.
 
-For each episode the metrics include the paired seed and hash, success, first verified insertion step if any, executed steps, model replies, wall time, action execution time, motion command count, physics flags, total tokens including cache hits, and uncached input plus output. Model providers account for tokens under their own delivery interfaces. Record whether you used the Codex CLI transport when returning results.
+For each episode the metrics include the paired seed and hash, success, first verified insertion step if any, executed steps, model replies, wall time, action execution time, motion command count, physics flags, total tokens including cache hits, and uncached input plus output. Model providers account for tokens under their own delivery interfaces. Include the transport and API provider, if used, when returning results.

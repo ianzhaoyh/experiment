@@ -4,7 +4,7 @@ Run [HexaShell](https://github.com/HexaFuture/HexaShell) at revision `11d48444ca
 
 ## Setup and offline checks
 
-Prepare [the simulator environment](reproduction.md#simulator-environment). Install and sign in to Codex CLI on the model host. The tested HexaShell transport runs Codex on the same host as the HexaShell process. Set `HEXA_CODEX_BIN` to the executable and `HEXA_CODEX_LOGIN` to the auth file for the operator's own authorized Codex login. Set `HEXA_CODEX_STATE_ROOT` to a private directory on the permitted data disk, with mode 700. The adapter creates an ephemeral per-episode Codex workspace and uses that login in place.
+Prepare [the simulator environment](reproduction.md#simulator-environment). Choose [Codex CLI or an OpenAI-compatible API](model-transport.md). For Codex CLI, sign in on the same host as the HexaShell process. Set `HEXA_CODEX_BIN` to the executable and `HEXA_CODEX_LOGIN` to the auth file for the operator's own authorized Codex login. Set `HEXA_CODEX_STATE_ROOT` to a private directory on the permitted data disk, with mode 700. The Codex adapter creates an ephemeral per-episode workspace and uses that login in place. The native HTTP route uses the API environment variables and supports the same learning, skill and paired-test stages.
 
 ```bash
 git clone https://github.com/HexaFuture/HexaShell.git /path/to/HexaShell

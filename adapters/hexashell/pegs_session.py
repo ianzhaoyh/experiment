@@ -22,6 +22,7 @@ from hexashell.runtime.session import Session
 from mjfit_astra_direct import TASK, benchmark_station_type
 from mjfit_contact_bc import configure_actions
 from mjfit_connectors import configure, station_type, task_name
+from pegs_model import api_settings, model_transport
 from pegs_scoring import scored_station
 
 
@@ -346,16 +347,29 @@ def main():
                                              "script": args.script})
     settings.budget_s = None
     settings.max_turns = TURN_LIMIT
-    if not args.script:
+    transport = "script" if args.script else model_transport()
+    if transport == "codex":
         from codex_transport import CodexGateway
 
         episode.Gateway = CodexGateway
+        settings.api = "openai"
         settings.api_key = lambda: ""
+    elif transport == "api":
+        base, key = api_settings()
+        settings.api = "openai"
+        settings.api_base = base
+        settings.stream = False
+        settings.api_key = lambda: key
+    settings.model = "gpt-6-astra"
+    settings.reasoning_effort = "high"
     session = PegsSession(family, clearance, seed, reference.get("state_id") or os.environ.get("PEGS_INIT_STATE"),
                           args.step_limit, args.skill)
     instance = episode.Episode(session, settings, args.out)
     instance.run()
     result = json.loads((Path(instance.rec.dir) / "result.json").read_text())
+    result["model_transport"] = transport
+    result_path = Path(instance.rec.dir) / "result.json"
+    result_path.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps({"directory": str(instance.rec.dir), **result}, indent=2))
     if result["errors"] or result["end"] in {"error", "gateway_error"}:
         raise SystemExit(1)

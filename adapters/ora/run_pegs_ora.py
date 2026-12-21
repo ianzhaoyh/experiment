@@ -2,6 +2,7 @@
 import argparse
 import base64
 import csv
+from contextlib import nullcontext
 from dataclasses import replace
 import gzip
 from hashlib import sha256
@@ -13,6 +14,7 @@ import secrets
 import shlex
 import shutil
 import subprocess
+import sys
 
 from ora.environment import definitions
 from ora.orchestrator.backends import registry
@@ -32,6 +34,9 @@ PARTS = {"circle": "round peg", "square": "square peg", "triangle": "triangular 
 MODEL = "gpt-6-astra"
 OBSERVE_FILES = {"observation.json"} | {f"{cam}/{name}" for cam in ("agentview", "wrist")
                                        for name in ("rgb.png", "depth-m.npy", "calibration.json")}
+sys.path.insert(0, str(REPO / "evaluation"))
+from pegs_model import api_settings, model_transport
+
 PUBLIC = {"schema": "ora.public-environment-context.v1", "environment_id": "pegs",
           "embodiment_id": "franka_panda", "robot_models": ["Franka Panda"],
           "controller": "ora-action.v3", "public_cameras": ["agentview", "wrist"]}
@@ -182,6 +187,23 @@ def input_state(family, gap, seed):
     raise ValueError(f"{trial_key(family, gap, seed)} is absent from the fixed paired test split")
 
 
+def provider_usage(path):
+    reports = []
+    for line in path.read_text().splitlines():
+        event = json.loads(line)
+        if event["type"] == "provider_response":
+            reports.append(event["payload"].get("usage") or {})
+    has_usage = bool(reports) and all(r.get("input_tokens") is not None and r.get("output_tokens") is not None
+                                      for r in reports)
+    has_cache = has_usage and all(r.get("cache_read_status") == "reported" for r in reports)
+    inp = sum(r["input_tokens"] for r in reports) if has_usage else None
+    out = sum(r["output_tokens"] for r in reports) if has_usage else None
+    cache = sum(r["cached_input_tokens"] for r in reports) if has_cache else None
+    total = inp + out if has_usage else None
+    return {"input_tokens": inp, "output_tokens": out, "cached_input_tokens": cache,
+            "total_tokens": total, "uncached_input_plus_output": total - cache if has_cache else None}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ora-root", type=Path, required=True)
@@ -205,27 +227,35 @@ def main():
     out.mkdir(parents=True, exist_ok=False)
     run_name = trial_key(args.family, args.clearance, args.seed)
     register_pegs()
+    transport = model_transport()
     credential = secrets.token_urlsafe(24)
+    base_url = "http://127.0.0.1:8888/v1"
+    if transport == "api":
+        base_url, credential = api_settings()
     for name in list(os.environ):
         if name.startswith("ORA_") or name in {"OPENAI_API_KEY", "ANTHROPIC_API_KEY"}:
             os.environ.pop(name)
     os.environ.update(ORA_MODEL=MODEL, ORA_REASONING_EFFORT="high", ORA_API_KEY=credential,
-                      ORA_NODE=str(Path(args.node).resolve()), ORA_WORKSPACE_ROOT=str(out))
+                      ORA_NODE=str(Path(args.node).resolve()), ORA_WORKSPACE_ROOT=str(out), ORA_BASE_URL=base_url)
     if args.plan_only:
-        os.environ["ORA_BASE_URL"] = "http://127.0.0.1:8888/v1"
         plan = build_plan(upstream, 0, args.family, args.clearance, args.seed)
         (out / "plan.json").write_text(json.dumps(plan, indent=2) + "\n")
         return
 
-    cli = shutil.which("codex")
-    if cli is None:
-        parser.error("Install Codex CLI and sign in on the model host")
-    backend = LocalCodex(cli, MODEL, "high", out)
+    if transport == "codex":
+        cli = shutil.which("codex")
+        if cli is None:
+            parser.error("Install Codex CLI and sign in on the model host")
+        provider = endpoint(LocalCodex(cli, MODEL, "high", out), credential)
+    else:
+        provider = nullcontext(base_url)
     command = [*shlex.split(args.worker_command), args.worker_output or str(out / "simulator"), args.family,
                str(args.clearance), str(args.seed), state_id]
-    with endpoint(backend, credential) as url, (out / "worker.log").open("w") as log:
+    with provider as url, (out / "worker.log").open("w") as log:
         os.environ["ORA_BASE_URL"] = url
-        proc = subprocess.Popen(command, text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=log)
+        worker_env = {name: value for name, value in os.environ.items() if name not in {"ORA_API_KEY", "PEGS_API_KEY"}}
+        proc = subprocess.Popen(command, text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=log,
+                                env=worker_env)
         try:
             reset = WorkerEnvironment.request(proc, "start")
             task = f"{args.family}_{args.clearance}um"
@@ -245,17 +275,12 @@ def main():
             if (type(result.get("official_success")) is not bool or not result.get("behavioral_sample_valid")
                     or result.get("termination") == "wall_time_budget"):
                 raise RuntimeError(f"ORA episode interrupted: {result.get('termination')}. See {out / 'result.json'}")
-            turns = [json.loads(line) for line in (out / "codex-turns.jsonl").read_text().splitlines()]
-            input_tokens = sum(turn["codex_usage"]["input_tokens"] for turn in turns)
-            output_tokens = sum(turn["codex_usage"]["output_tokens"] for turn in turns)
-            cached = sum(turn["codex_usage"].get("cached_input_tokens", 0) for turn in turns)
-            metrics = {"method": "ora", "family": args.family, "clearance_um": args.clearance, "seed": args.seed,
+            usage = provider_usage(out / "agent-events.jsonl")
+            metrics = {"method": "ora", "model_transport": transport, "family": args.family,
+                       "clearance_um": args.clearance, "seed": args.seed,
                        "initial_state_sha256": state_id, "success": result["official_success"],
                        "end_reason": result["termination"], "model_replies": result["model_calls"],
-                       "wall_seconds": result["wall_duration_s"], "input_tokens": input_tokens,
-                       "cached_input_tokens": cached, "output_tokens": output_tokens,
-                       "total_tokens": input_tokens + output_tokens,
-                       "uncached_input_plus_output": input_tokens - cached + output_tokens,
+                       "wall_seconds": result["wall_duration_s"], **usage,
                        **{key: result["verdict"][key] for key in (
                            "control_steps", "verified_success_step", "action_execution_s", "motion_commands", "physics_flag")}}
             (out / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")

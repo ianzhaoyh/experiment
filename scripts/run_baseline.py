@@ -6,11 +6,14 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 
 REPO = Path(__file__).resolve().parents[1]
 SIM = REPO / "scripts/pegs_python.sh"
 SCORER = "stable_insertion_within_budget_v1"
+sys.path.insert(0, str(REPO / "evaluation"))
+from pegs_model import api_settings, model_transport
 
 
 def roster(split):
@@ -63,7 +66,7 @@ def hex_metrics(trial, row, stage):
             or result["errors"] or type(result["success"]) is not bool):
         raise RuntimeError(f"HexaShell result failed the protocol checks: {result_file}")
     tokens = result["tokens"]
-    return {"method": "hexashell", "family": row["family"], "clearance_um": row["clearance_um"],
+    return {"method": "hexashell", "model_transport": result["model_transport"], "family": row["family"], "clearance_um": row["clearance_um"],
             "seed": row["seed"], "initial_state_sha256": row["state_id"], "success": result["success"],
             "end_reason": result["end"], "model_replies": result["turns"], "wall_seconds": result["seconds"],
             "control_steps": result["step"], "verified_success_step": verdict["pegs_success_step"],
@@ -94,8 +97,9 @@ def experiment(args, row, trial, skill):
         cmd += ["--worker-command", args.worker_command]
         if args.remote_result_root:
             cmd += ["--worker-output", f"{args.remote_result_root}/{trial.name}"]
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join(filter(None, (str(args.ora_root), os.environ.get("PYTHONPATH"))))}
     with (trial / "runner.log").open("w") as log:
-        subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, check=True)
+        subprocess.run(cmd, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
     return read(trial / "episode/metrics.json")
 
 
@@ -131,6 +135,10 @@ def main():
     if args.method == "hexashell" and args.stage == "test" and not args.skills:
         parser.error("Provide the frozen HexaShell skills directory")
 
+    transport = model_transport()
+    if transport == "api":
+        api_settings()
+
     # Admit every skill before spending any model calls on this requested batch.
     skills = [check_skill(args.skills.resolve(), row) if args.method == "hexashell" and args.stage == "test" else None
               for row in selected]
@@ -142,6 +150,7 @@ def main():
         if marker.exists():
             existing = read(marker)
             if (existing["metrics"]["initial_state_sha256"] != row["state_id"]
+                    or existing["metrics"].get("model_transport", "codex") != transport
                     or existing["metrics"].get("skill_sha256") !=
                     (hashlib.sha256(skill.read_bytes()).hexdigest() if skill else None)):
                 raise SystemExit(f"Completion marker differs from the current protocol: {marker}")

@@ -4,7 +4,7 @@ This baseline uses the official ORA Pi tool loop from [fast-rua/ORA](https://git
 
 ## Model host setup
 
-This host needs Git, [uv](https://docs.astral.sh/uv/), the Node 22.24.0 installation used in the pilot, and a Codex CLI login with GPT-6 Astra access. Use your own authorized login. The models are selected by the runner. The local Codex bridge listens only on loopback and runs read-only ephemeral Codex requests. ORA keeps the episode context and executes any valid robot tool calls. The model receives simulation observations and the task. Keep account files out of the repository.
+This host needs Git, [uv](https://docs.astral.sh/uv/), and the Node 22.24.0 installation used in the pilot. Choose a [signed-in Codex CLI or OpenAI-compatible API](model-transport.md) with GPT-6 Astra access. The models are selected by the runner. The local Codex bridge listens only on loopback and runs read-only ephemeral Codex requests. ORA keeps the episode context and executes any valid robot tool calls. The model receives simulation observations and the task. Keep account files out of the repository.
 
 From the experiment checkout, install the pinned ORA environment.
 
@@ -32,7 +32,7 @@ python3 scripts/run_baseline.py ora test \
 
 To run the 160 paired episodes, omit the three filters. Keep `--out` fixed when resuming. Add `--dry-run` to list rows without launching episodes. ORA has no learning split. A freeze or infrastructure stop retains the attempt, then the same command can retry the same seed. Inspect `worker.log` and `runner.log` for setup faults. Provider interruptions must be reported separately from unsuccessful insertions. The ORA engine has a one-hour watchdog for unrecoverable stalls. A watchdog termination is an operator interruption for PEGS reporting.
 
-Return `metrics.json`, the ORA episode's `result.json`, `events.jsonl`, `codex-turns.jsonl`, and the simulator's `official-verdict.json` and `trajectory.npz`. The copied provider token counts include the overhead of the CLI transport and the context that ORA sends on every reply.
+Return `metrics.json`, the ORA episode's `result.json`, `events.jsonl`, `agent-events.jsonl`, any `codex-turns.jsonl`, and the simulator's `official-verdict.json` and `trajectory.npz`. The copied provider token counts include the overhead of the CLI transport and the context that ORA sends on every reply.
 
 ## Remote simulator
 
@@ -42,4 +42,4 @@ Use the remote setup when the simulation and Codex client cannot fit within the 
 worker_output family clearance_um seed initial_state_sha256
 ```
 
-The launcher opens one authenticated SSH session and invokes `bash /path/to/experiment/scripts/pegs_python.sh ora` followed by those arguments. The simulator environment variables from [setup](reproduction.md#simulator-environment) and an ORA source checkout on that host must be present. The worker needs only ORA's source contracts. Keep standard output for the worker protocol and direct launch diagnostics to standard error. Use a separate path for each attempt on the simulator host. Pass the launcher as `--worker-command /path/to/launch-worker` and a writable remote parent as `--remote-result-root /path/to/remote-results`. The launcher receives only the episode parameters. The SSH session exchanges simulation observations, validated robot commands, and evaluator records. Open the local Codex client using its existing login on the model host.
+The launcher opens one authenticated SSH session and invokes `bash /path/to/experiment/scripts/pegs_python.sh ora` followed by those arguments. The simulator environment variables from [setup](reproduction.md#simulator-environment) and an ORA source checkout on that host must be present. The worker needs only ORA's source contracts. Keep standard output for the worker protocol and direct launch diagnostics to standard error. Use a separate path for each attempt on the simulator host. Pass the launcher as `--worker-command /path/to/launch-worker` and a writable remote parent as `--remote-result-root /path/to/remote-results`. The launcher receives only the episode parameters. The SSH session exchanges simulation observations, validated robot commands, and evaluator records. Configure the chosen transport on the model host.

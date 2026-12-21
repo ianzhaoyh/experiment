@@ -44,7 +44,7 @@ For comparison, record success, first confirmed success step, actual control ste
 - [`benchmark.json`](benchmark.json) maps task settings to assets and records the benchmark controls.
 - `evaluation/` contains the shared stable-insertion evaluator.
 - `adapters/` contains the PEGS integrations for HexaShell, ORA and the existing framework.
-- [The operator handoff](docs/start-here.md) assigns the fixed splits and explains the shared setup and result format.
+- [The operator handoff](docs/start-here.md) assigns the fixed splits and explains the shared setup and result format, including [Codex CLI and HTTP API transport](docs/model-transport.md).
 - [`scripts/run_baseline.py`](scripts/run_baseline.py) runs and resumes the two baselines from the committed split files.
 - [`docs/hexashell-handoff.md`](docs/hexashell-handoff.md) gives the launch, resume, and result-return instructions for the HexaShell operator.
 - [`docs/ora-handoff.md`](docs/ora-handoff.md) gives ORA setup and the local Codex or remote simulator worker instructions.
