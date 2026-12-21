@@ -96,3 +96,18 @@
  
      def _settings_record(self) -> dict[str, Any]:
          s = {f.name: getattr(self.s, f.name) for f in fields(self.s)}
+--- a/hexashell/kernel/host.py
++++ b/hexashell/kernel/host.py
+@@ -91,9 +91,9 @@ class Kernel:
+             "PATH": "/usr/bin:/bin",
+             "HOME": str(self.workspace),
+             "LANG": "C.UTF-8",
+-            "OMP_NUM_THREADS": "2",
+-            "OPENBLAS_NUM_THREADS": "2",
+-            "MKL_NUM_THREADS": "2",
++            "OMP_NUM_THREADS": "1",
++            "OPENBLAS_NUM_THREADS": "1",
++            "MKL_NUM_THREADS": "1",
+             "TMPDIR": str(self.workspace),
+         }
+         self.proc = subprocess.Popen(

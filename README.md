@@ -4,6 +4,8 @@ PEGS is a simulated tabletop benchmark for precision peg and connector insertion
 
 PEGS uses the Panda tabletop simulation and perception setup from FINEST, with PEGS-specific tabletop resets, task profiles, and collision assets generated or adapted with mjfit. The checked-in MJCF and asset metadata define the instances shipped here. The external projects document the simulator and geometry generator. [FINEST](https://awilekong.github.io/FINEST/) · [mjfit](https://github.com/younghyopark/mjfit)
 
+Running the comparison for us? Start with the [two-baseline operator handoff](docs/start-here.md).
+
 ![PEGS scene and a complete tabletop-to-insertion episode](docs/pegs-overview.png)
 
 ## Tasks
@@ -41,8 +43,11 @@ For comparison, record success, first confirmed success step, actual control ste
 - `assets/` contains the exact part and fixture MJCF and metadata staged from the experiment checkout.
 - [`benchmark.json`](benchmark.json) maps task settings to assets and records the benchmark controls.
 - `evaluation/` contains the shared stable-insertion evaluator.
-- `adapters/` contains the HexaShell and Astra tabletop adapter sources from the experiment checkout.
+- `adapters/` contains the PEGS integrations for HexaShell, ORA and the existing framework.
+- [The operator handoff](docs/start-here.md) assigns the fixed splits and explains the shared setup and result format.
+- [`scripts/run_baseline.py`](scripts/run_baseline.py) runs and resumes the two baselines from the committed split files.
 - [`docs/hexashell-handoff.md`](docs/hexashell-handoff.md) gives the launch, resume, and result-return instructions for the HexaShell operator.
+- [`docs/ora-handoff.md`](docs/ora-handoff.md) gives ORA setup and the local Codex or remote simulator worker instructions.
 - [`docs/experiments.md`](docs/experiments.md) tracks the experiments, how to run them and how to report them.
 - [`docs/reproduction.md`](docs/reproduction.md) records dependency versions, the existing simulator integration and the remaining migration work for a standalone release.
 
