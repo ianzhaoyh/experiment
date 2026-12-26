@@ -7,15 +7,15 @@ set -euo pipefail
 repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 code=${PEGS_OURS_ROOT:-"$repo/.pegs-deps/Agent_Robo"}
 url=${PEGS_OURS_URL:-https://github.com/ianzhaoyh/Agent_Robo.git}
-revision=1e19947f601184e56e23fc8646fdefc96c5cd164
+revision=e32e785d202aff6646a36effa0e374c3468790c2
 
 case "${1:?setup, summary MODEL, or a model such as gpt-6-astra, claude-opus-5-5 or claude-fable-5-2}" in
     setup)
         if [[ ! -e "$code/.git" ]]; then
-            git clone --branch decouple-insert "$url" "$code" || {
+            git clone "$url" "$code" || {
                 printf 'Could not fetch the code: ask the owner of %s for access.\n' "$url" >&2; exit 1; }
         fi
-        git -C "$code" fetch --quiet origin decouple-insert
+        git -C "$code" fetch --quiet origin main
         git -C "$code" checkout --quiet --detach "$revision"
         cmp <(python3 "$repo/scripts/main_seeds.py" "$repo/splits/main_test.tsv") <(python3 "$repo/scripts/main_seeds.py" "$code/configs/pegs/seeds_main.json") ||
             { printf 'The seeds of the code and of this repository differ.\n' >&2; exit 1; }
