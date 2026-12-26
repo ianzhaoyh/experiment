@@ -1,6 +1,6 @@
 # ORA on PEGS
 
-> **Previous round.** The paper's runs now use other seeds (`splits/main_test.tsv`), hard contact and two agent models, and HexaShell runs without skills. See section 5 of [`our-runs.md`](our-runs.md) before starting anything.
+> The list of runs for the paper is [`our-runs.md`](our-runs.md) (Chinese).
 
 This baseline uses the official ORA Pi tool loop from [fast-rua/ORA](https://github.com/fast-rua/ORA/tree/ccd1801ebec262ad5764af163519c14260c943a4), revision `ccd1801ebec262ad5764af163519c14260c943a4`. The adapter publishes calibrated front and wrist RGB-D and visible Panda proprioception. It maps ORA's pose and gripper actions to the PEGS simulator controller. The agent can use ORA's camera and geometry tools. Only the evaluator reads the insertion predicate. No task-specific fitting or insertion skill is supplied to the agent.
 
@@ -21,11 +21,11 @@ For a one-machine run, load [the simulator environment](reproduction.md#simulato
 
 ## Run
 
-Use the round peg pilot's seed first. The pilot counts as an ordinary tabletop test only if its recorded settings and adapter match the formal protocol. The recorded pilot used 1,053 steps and all 40 replies, with a failed insertion. It demonstrated pickup, transport, measurement and attempted insertion.
+Run one episode of the test split first. It counts as an ordinary test episode.
 
 ```bash
 python3 scripts/run_baseline.py ora test \
-  --family circle --clearance 100 --seed 744101 --out /path/to/pegs-results
+  --family circle --clearance 100 --seed 31001 --out /path/to/pegs-results
 ```
 
 To run the 160 paired episodes, omit the three filters. Keep `--out` fixed when resuming. Add `--dry-run` to list rows without launching episodes. ORA has no learning split. A freeze or infrastructure stop retains the attempt, then the same command can retry the same seed. Inspect `worker.log` and `runner.log` for setup faults. Provider interruptions must be reported separately from unsuccessful insertions. The ORA engine has a one-hour watchdog for unrecoverable stalls. A watchdog termination is an operator interruption for PEGS reporting.

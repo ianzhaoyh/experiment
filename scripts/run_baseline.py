@@ -53,17 +53,16 @@ def check_skill(directory, row):
     return path
 
 
-def hex_metrics(trial, row, stage):
+def hex_metrics(trial, row, skill):
     result_file, = trial.glob("episode/**/result.json")
     result = read(result_file)
     verdict = result["verdict"]["progress"]
     if (result["state_id"] != row["state_id"] or result["seed"] != row["seed"]
             or result["family"] != row["family"] or result["clearance_um_per_side"] != row["clearance_um"]
             or verdict["pegs_scoring"] != SCORER or result["step_limit"] != 1800
-            or result["settings"]["max_turns"] != 40 or result["settings"]["budget_s"] is not None
+            or result["settings"]["max_turns"] is not None or result["settings"]["budget_s"] != 3600
             or result["settings"]["model"] != "gpt-6-astra" or result["settings"]["reasoning_effort"] != "high"
-            or result["turns"] > 40 or not 0 <= result["step"] <= 1800
-            or bool(result["card"]["skill"]) != (stage == "test")
+            or not 0 <= result["step"] <= 1800 or bool(result["card"]["skill"]) != bool(skill)
             or result["errors"] or type(result["success"]) is not bool):
         raise RuntimeError(f"HexaShell result failed the protocol checks: {result_file}")
     tokens = result["tokens"]
@@ -88,7 +87,7 @@ def experiment(args, row, trial, skill):
         env = {**os.environ, "PEGS_INIT_STATE": row["state_id"]}
         with (trial / "runner.log").open("w") as log:
             subprocess.run(cmd, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
-        return hex_metrics(trial, row, args.stage)
+        return hex_metrics(trial, row, skill)
 
     cmd = [str(args.ora_root / ".venv/bin/python"), str(REPO / "adapters/ora/run_pegs_ora.py"),
            "--ora-root", str(args.ora_root), "--node", str(args.node), "--family", row["family"],
@@ -112,7 +111,7 @@ def main():
     parser.add_argument("--clearance", type=int)
     parser.add_argument("--seed", type=int)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--skills", type=Path)
+    parser.add_argument("--skills", type=Path, help="HexaShell test: a directory of frozen skills; left out, it runs without skills")
     parser.add_argument("--ora-root", type=lambda path: Path(path).resolve(),
                         default=os.environ.get("PEGS_ORA_SOURCE", str(REPO / ".pegs-deps/ORA")))
     parser.add_argument("--node", type=lambda path: Path(path).resolve(),
@@ -125,7 +124,7 @@ def main():
         parser.error("ORA has only the paired test stage")
     if args.remote_result_root and not args.worker_command:
         parser.error("Remote results require a worker command")
-    split = "hexashell_learning" if args.stage == "learn" else "paired_test"
+    split = "hexashell_learning" if args.stage == "learn" else "main_test"
     selected = [row for row in roster(split) if matches(row, args.family, args.clearance, args.seed)]
     if not selected:
         parser.error(f"No matches in the fixed {split} split")
@@ -135,15 +134,13 @@ def main():
         return
     if args.method == "ora" and (not (args.ora_root / ".venv/bin/python").is_file() or not args.node):
         parser.error("Run bash scripts/setup.sh or supply the pinned ORA environment and Node executable")
-    if args.method == "hexashell" and args.stage == "test" and not args.skills:
-        parser.error("Provide the frozen HexaShell skills directory")
 
     transport = model_transport()
     if transport == "api":
         api_settings()
 
     # Admit every skill before spending any model calls on this requested batch.
-    skills = [check_skill(args.skills.resolve(), row) if args.method == "hexashell" and args.stage == "test" else None
+    skills = [check_skill(args.skills.resolve(), row) if args.method == "hexashell" and args.stage == "test" and args.skills else None
               for row in selected]
     out = args.out.resolve() / args.method / args.stage
     out.mkdir(parents=True, exist_ok=True)

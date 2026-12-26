@@ -1,7 +1,6 @@
 """HexaShell's single-Panda host, connected to the PEGS tabletop simulator."""
 
 import argparse
-from hashlib import sha256
 import json
 import math
 import os
@@ -13,6 +12,7 @@ import mujoco
 import numpy as np
 from scipy.spatial.transform import Rotation
 
+from envs.tasks.insertion import base as insertion
 from geodirect_finest.finest.station import HARD_N, LIN_SPEED, SOFT_N
 from hexashell.benches.armhost import ARM_CALLS, ArmHost, describe
 from hexashell.benches.pose import shown_angles, turn_deg
@@ -23,12 +23,16 @@ from mjfit_astra_direct import TASK, benchmark_station_type
 from mjfit_connectors import station_type, task_name
 from pegs_model import api_settings, model_transport
 from pegs_scoring import scored_station
+from pegs_starts import confirm
 
 
 CAMERAS = {"agentview": "front", "wrist": "handcam_rgb"}
 CONTROL_S = 0.02
 DEFAULT_STEP_LIMIT = 1800
-TURN_LIMIT = 40
+TURN_LIMIT = None           # the control steps are the budget; there is no limit on replies
+WALL_LIMIT_S = 3600         # only stops an episode that hangs
+SOFT_CONTACT = (0.003, 1.0), (0.95, 0.99, 0.001, 0.5, 2.0)      # FINEST's (solref, solimp)
+HARD_CONTACT = (0.002, 1.0), (0.99, 0.999, 0.001, 0.5, 2.0)     # the assets' own, used in every episode
 TOOL_AXES = np.array([[0., 0., -1.], [0., 1., 0.], [1., 0., 0.]])
 PARTS = {"circle": ("round peg", 100, 20), "square": ("square peg", 100, 20),
          "triangle": ("triangular peg", 100, 50), "pentagon": ("pentagonal peg", 100, 50),
@@ -37,14 +41,32 @@ PARTS = {"circle": ("round peg", 100, 20), "square": ("square peg", 100, 20),
 
 
 def create_station(family, clearance, budget):
-    if family in {"usb_a", "usb_c", "hdmi"}:
+    """The station of a setting, with hard contact on the fingers, the part and its opening. A connector is staged with it. A peg
+    is staged and settled with FINEST's softer contact, then takes the hard one: some pegs do not come to rest otherwise."""
+    connector = family in {"usb_a", "usb_c", "hdmi"}
+    solref, solimp = HARD_CONTACT if connector else SOFT_CONTACT
+    insertion._RL_SOFT_CONTACT_SOLREF, insertion._RL_SOFT_CONTACT_SOLIMP = np.array(solref), np.array(solimp)
+    if connector:
         case = family if clearance == PARTS[family][1] else f"{family}_{clearance}um"
         cls, task = station_type(case), task_name(case)
     else:
         case = None
         cls, task = benchmark_station_type(clearance, budget, shape=family), TASK
-    station = scored_station(cls, budget, case)
-    return station(task, grasp_then_insert=True, grasp_budget=budget, render=False), case
+    station = scored_station(cls, budget, case)(task, grasp_then_insert=True, grasp_budget=budget, render=False)
+    if connector:                   # flat faces meet at several points, as the polygonal pegs' do; one point lets the plug sink in
+        station.m.opt.enableflags |= int(mujoco.mjtEnableBit.mjENBL_MULTICCD)
+        station.m.opt.disableflags |= int(mujoco.mjtDisableBit.mjDSBL_NATIVECCD)
+    else:
+        staged = station.reset
+
+        def reset(*args, **kwargs):
+            result = staged(*args, **kwargs)
+            ids = station.env._physics_profile_geom_ids
+            station.m.geom_solref[ids], station.m.geom_solimp[ids] = HARD_CONTACT
+            return result
+
+        station.reset = reset
+    return station, case
 
 
 class PegsHost(ArmHost):
@@ -82,10 +104,9 @@ class PegsSession(Session):
         initial = st.truth(hold=False)
         if abs(float(initial["clearance_um"]) - self.clearance) > 0.1:
             raise RuntimeError("The loaded asset differs from the requested clearance")
-        state = np.r_[st.d.qpos, st.d.qvel, st.ref_p, st.ref_yaw]
-        self.state_id = sha256(state.tobytes()).hexdigest()
-        if (self.expected_state and self.state_id != self.expected_state) or st.holding_part or st.steps:
-            raise RuntimeError("The initial scene differs from the paired PEGS tabletop reference")
+        self.state_id = confirm(st, self.expected_state)
+        if st.holding_part or st.steps:
+            raise RuntimeError("The episode does not open with an empty gripper at step 0")
         self.renderer = mujoco.Renderer(st.m, height=480, width=640)
         self.robot_bodies = {st.base_body}
         for body in range(st.base_body + 1, st.m.nbody):
@@ -342,7 +363,7 @@ def main():
         parser.error("step limit must be positive")
     settings = episode.Settings.from_config({"model": "gpt-6-astra", "reasoning_effort": "high", "skills": False,
                                              "script": args.script})
-    settings.budget_s = None
+    settings.budget_s = WALL_LIMIT_S
     settings.max_turns = TURN_LIMIT
     transport = "script" if args.script else model_transport()
     if transport == "codex":

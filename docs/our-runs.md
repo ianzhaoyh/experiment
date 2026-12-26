@@ -1,6 +1,6 @@
 # 要跑哪些实验：我们的方法和五个 baseline
 
-这份是给跑实验的人看的，两个模型，六种方法，一共 1920 局。先跑主实验 1 和 2，再跑 Direct EEF，这两种方法现在就能跑；其余四个 baseline 要先改代码。
+这份是给跑实验的人看的，两个模型，六种方法，一共 1920 局。先跑主实验 1 和 2，再跑 Direct EEF。其余四个 baseline 见[第 5 节](#5-其余四个-baseline)。
 
 ## 1. 跑什么
 
@@ -16,9 +16,7 @@
 
 Direct EEF 是 baseline：agent 自己用末端指令做完全程，没有约束、`align` 和 `insert`，但看得到腕部力。
 
-其余四个 baseline 要先改代码再跑，见[第 5 节](#5-四个要先改代码的-baseline)。
-
-所有实验都一样：每局最多 **1800 控制步、40 次模型回复、1 小时**，接触用硬参数。我们的方法和 Direct EEF 的启动脚本里已经写好，不要改；其余四个 baseline 也要用同样的设置（Show-Harness 的回复上限除外）。
+所有实验都一样：每局最多 **1800 控制步，不限回复次数**，接触用硬参数。另外有 1 小时的保险，只用来停掉卡死的局。我们的方法、Direct EEF、ORA 和 HexaShell 的脚本里已经写好，不要改；ForceHarness 和 Show-Harness 也要用同样的设置。
 
 成功的标准：零件被抓起过，并且完全插入后连续保持 30 个控制步，在 1800 步以内。物理警告只记录，不影响成功与否。
 
@@ -80,21 +78,32 @@ bash scripts/run_ours.sh summary gpt-6-astra                       # 随时可�
 交之前看一眼：`summary` 最后一行如果列出“没有结果”的局，再跑一次同样的命令；主实验每种设置都应该是 10 局。
 另外说明：机器的 CPU 型号、并行数，有没有中断过。
 
-## 5. 四个要先改代码的 baseline
+## 5. 其余四个 baseline
 
-正式跑之前，每个都要满足下面几条，否则不能和我们的结果放进一张表：
+| baseline | 官方仓库 | 用的版本 | PEGS 的适配 | 还要做什么 |
+|---|---|---|---|---|
+| ORA | https://github.com/fast-rua/ORA | `ccd1801` | `adapters/ora/`，说明见 [`ora-handoff.md`](ora-handoff.md) | GPT-6 Astra 可以跑；Opus 5.5 要加 Claude 接口 |
+| HexaShell（不带技能） | https://github.com/HexaFuture/HexaShell | `11d4844` | `adapters/hexashell/`，说明见 [`hexashell-handoff.md`](hexashell-handoff.md) | 同上 |
+| ForceHarness | https://github.com/showlab/ForceHarness | 交结果时写明 | 不在本仓库 | 换成新种子、硬接触，不限回复次数，两个模型都能跑 |
+| Show-Harness | https://github.com/showlab/Show-Harness | 交结果时写明 | 还没有 | 要自己接到 PEGS 上，再加 Claude 接口。官方仓库没有 MuJoCo 环境；[这个第三方分支](https://github.com/KasLoot/Show-Harness)加了 MuJoCo 和插插头任务，可以参考 |
 
-1. **种子**用 `splits/main_test.tsv`，不用旧的 `splits/paired_test.tsv`。零件和孔的起始位置要和表里一致。
-2. **接触**用硬参数：零件和孔的 `solref 0.002 1`、`solimp 0.99 0.999 0.001 0.5 2`，仿真步长 1 ms，平面之间多点接触。`simulator/` 里的公共环境，插销每次重置后还是 FINEST 的软参数（`solref 0.003 1`、`solimp 0.95 0.99 0.001 0.5 2`），要改掉；USB-A、USB-C、HDMI 已经是硬参数。
-3. **两个模型都能跑**：GPT-6 Astra 和 Claude Opus 5.5，都用 high。
-4. **上限和成功标准**同第 1 节。
-5. **旧结果不能沿用**，种子和接触都变了，要全部重跑。
+ORA 和 HexaShell 的脚本已经换成新种子和硬接触，不限回复次数：
 
-| baseline | 代码 | 除了上面几条，还要改什么 |
-|---|---|---|
-| ForceHarness | [官方仓库](https://github.com/showlab/ForceHarness)，PEGS 的适配不在本仓库 | 交结果时写明用的版本 |
-| ORA | [`ora-handoff.md`](ora-handoff.md)，`adapters/ora/` | 启动脚本里写死了旧种子和 GPT-6 Astra，要放开 |
-| HexaShell | [`hexashell-handoff.md`](hexashell-handoff.md)，`adapters/hexashell/` | **不带技能**，所以不用跑那 48 局学习。启动脚本里写死了旧种子和 GPT-6 Astra，正式测试还强制要求技能文件，都要放开 |
-| Show-Harness | [官方仓库](https://github.com/KasLoot/Show-Harness)，版本 `8c89d3b` | 还没有接到 PEGS 上，也没有 Claude 接口。它一次回复只走一个动作，官方插插头的配置是最多 200 次，40 次不适用，**用多少开跑前先和仓库主人定** |
+```bash
+bash scripts/setup.sh && source scripts/pegs_env.sh                        # 拉两个官方仓库的固定版本、装环境
+bash scripts/pegs_python.sh verify-layouts splits/main_test.tsv --one-per-setting      # 核对起始状态，不花钱
 
-每个 baseline 先用 1 个种子试跑几局，确认有结果、估出费用，再全部跑。
+python3 scripts/run_baseline.py ora test --family square --seed 31101 --out 结果目录         # 先试 1 局
+python3 scripts/run_baseline.py hexashell test --family square --seed 31101 --out 结果目录   # HexaShell 不加 --skills 就是不带技能
+
+python3 scripts/run_baseline.py ora test --out 结果目录                                      # 160 局，断了用同一条命令接着跑
+python3 scripts/run_baseline.py hexashell test --out 结果目录
+```
+
+ForceHarness 和 Show-Harness 要满足下面几条，否则不能和我们的结果放进一张表：
+
+1. **种子**用 `splits/main_test.tsv`，零件和孔的起始位置要和表里一致。
+2. **接触**用硬参数：手指、零件和孔的 `solref 0.002 1`、`solimp 0.99 0.999 0.001 0.5 2`，仿真步长 1 ms，除圆形和方形外打开平面多点接触。直接用 `adapters/hexashell/pegs_session.py` 里的 `create_station`，这些就都设好了。
+3. **上限和成功标准**同第 1 节，GPT-6 Astra 和 Claude Opus 5.5 都用 high。
+
+四个 baseline 的旧结果都不能沿用，种子和接触变了，要全部重跑。

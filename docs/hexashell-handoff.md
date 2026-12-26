@@ -1,8 +1,8 @@
 # HexaShell on PEGS
 
-> **Previous round.** The paper's runs now use other seeds (`splits/main_test.tsv`), hard contact and two agent models, and HexaShell runs without skills. See section 5 of [`our-runs.md`](our-runs.md) before starting anything.
+> The list of runs for the paper is [`our-runs.md`](our-runs.md) (Chinese).
 
-Run [HexaShell](https://github.com/HexaFuture/HexaShell) at revision `11d48444ca8a09413cb03fe9d6e2521d3e1e8fa3` with the supplied budget and thread patch. The agent uses GPT-6 Astra high and HexaShell's Python interface to inspect the two calibrated RGB-D views, move the Panda, and operate the gripper. The system prompt describes the equipment and available commands. The formal test prompt adds the frozen skill for the selected part and clearance.
+Run [HexaShell](https://github.com/HexaFuture/HexaShell) at revision `11d48444ca8a09413cb03fe9d6e2521d3e1e8fa3` with the supplied budget and thread patch. The agent uses GPT-6 Astra high and HexaShell's Python interface to inspect the two calibrated RGB-D views, move the Panda, and operate the gripper. The system prompt describes the equipment and available commands. With `--skills`, the formal test prompt adds the frozen skill for the selected part and clearance.
 
 ## Setup and offline checks
 
@@ -11,14 +11,16 @@ Prepare [the simulator environment](reproduction.md#simulator-environment). Choo
 ```bash
 bash scripts/setup.sh --sim-only
 source scripts/pegs_env.sh
-bash scripts/pegs_python.sh verify splits/paired_test.tsv
+bash scripts/pegs_python.sh verify splits/main_test.tsv
 ```
 
 Setup downloads HexaShell, applies the budget and thread patch, and installs the PEGS prompt. The patched checkout also supplies the shared simulator interface used by the ORA worker.
 
-## Learning and skill freeze
+## Learning and skill freeze (optional)
 
-Run one learning seed first, then remove the filters for all 48. Each of the 16 settings has exactly three learning seeds. Reuse existing episodes after checking seed, initial hash, shared scorer, 1,800 steps, 40 replies and clean completion. Replay with the same seed after a model or simulator interruption.
+The paper's main table runs HexaShell without skills: skip this section and leave `--skills` out of the formal test.
+
+Run one learning seed first, then remove the filters for all 48. Each of the 16 settings has exactly three learning seeds. Reuse existing episodes after checking seed, initial hash, shared scorer, 1,800 steps and clean completion. Replay with the same seed after a model or simulator interruption.
 
 ```bash
 export PEGS_RESULTS=/path/to/pegs-results
@@ -39,8 +41,8 @@ The output names follow `<family>_<clearance>um.md` and `<family>_<clearance>um.
 ## Formal test
 
 ```bash
-python3 scripts/run_baseline.py hexashell test \
-  --skills "$PEGS_RESULTS/skills" --out "$PEGS_RESULTS"
+python3 scripts/run_baseline.py hexashell test --out "$PEGS_RESULTS"                                     # without skills
+python3 scripts/run_baseline.py hexashell test --skills "$PEGS_RESULTS/skills" --out "$PEGS_RESULTS_SKILLS"   # optional, in its own folder
 ```
 
 Add `--family`, `--clearance`, and/or `--seed` to select assigned rows. Add `--dry-run` to print the selection. The full command runs 160 paired trials and skips validated completed records. Return `metrics.json`, `result.json`, `events.jsonl`, `cells.jsonl`, and `trajectory.npz` with the frozen skills and manifests. Keep interruption logs. The [operator handoff](start-here.md) gives the common reporting rules.

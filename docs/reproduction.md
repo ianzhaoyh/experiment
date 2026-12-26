@@ -28,8 +28,8 @@ On Linux, install Python 3.11 with venv support, Git, uv and Node 22.19 or later
 ```bash
 bash scripts/setup.sh
 source scripts/pegs_env.sh
-bash scripts/pegs_python.sh verify-layouts splits/paired_test.tsv splits/hexashell_learning.tsv
-bash scripts/pegs_python.sh verify splits/paired_test.tsv
+bash scripts/pegs_python.sh verify-layouts splits/main_test.tsv splits/hexashell_learning.tsv
+bash scripts/pegs_python.sh verify splits/main_test.tsv
 ```
 
 The first check validates all 208 formal and learning initial states with no renderer. Add `--one-per-setting` for a quicker check. The second check exercises both RGB-D cameras and a control step in each setting. It requires a working MuJoCo renderer. For GPU rendering, use the site's allocation and EGL configuration. The setup step also checks the shipped assets and seed splits.
@@ -38,4 +38,4 @@ Operators who already have the pinned baseline checkouts can set `HEXASHELL_ROOT
 
 Use the allocated GPU and the site's booking and thread rules. Send temporary files and results to the approved data volume. The historic UMN1 runner is still in `results/hexashell_pegs_circle20_20261220/` under Agent_Robo.
 
-The archive figures describe their recorded protocol. The PEGS formal comparison targets 1,800 control steps and at most 40 model replies with no evaluation wall cap. Historical peg results at 1,100 steps and runs with an older reply allowance require explicit labeling when reused.
+The archive figures describe their recorded protocol. The PEGS formal comparison uses 1,800 control steps, no limit on model replies, and one hour of wall time that only stops an episode that hangs. Historical peg results at 1,100 steps and runs with an older reply allowance require explicit labeling when reused.

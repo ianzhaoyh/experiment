@@ -5,10 +5,11 @@
   "settings": {
     "reasoning_effort": "high",
     "control_steps": 1800,
-    "model_replies": 40,
+    "model_replies": null,
     "wall_seconds": 3600,
     "success": "the part was grasped and then stayed fully inserted for 30 control steps in a row, within the step limit",
-    "contact": "hard (solref 0.002 1, solimp 0.99 0.999 0.001 0.5 2), several contact points between flat faces"
+    "contact": "hard (solref 0.002 1, solimp 0.99 0.999 0.001 0.5 2), several contact points between flat faces",
+    "wall_seconds_note": "only stops an episode that hangs"
   },
   "experiments": [
     {
@@ -49,7 +50,8 @@
       "model": "gpt-6-astra",
       "seeds_per_setting": 10,
       "episodes": 160,
-      "status": "needs code changes: adapter not in this repository"
+      "status": "adapter not in this repository: new seeds, hard contact, no reply limit, both models",
+      "repository": "https://github.com/showlab/ForceHarness"
     },
     {
       "id": "forceharness-claude-opus",
@@ -57,7 +59,8 @@
       "model": "claude-opus-5-5",
       "seeds_per_setting": 10,
       "episodes": 160,
-      "status": "needs code changes: adapter not in this repository"
+      "status": "adapter not in this repository: new seeds, hard contact, no reply limit, both models",
+      "repository": "https://github.com/showlab/ForceHarness"
     },
     {
       "id": "ora-astra",
@@ -65,7 +68,8 @@
       "model": "gpt-6-astra",
       "seeds_per_setting": 10,
       "episodes": 160,
-      "status": "needs code changes: launcher still fixed to the old seeds and to GPT-6 Astra"
+      "status": "ready",
+      "repository": "https://github.com/fast-rua/ORA"
     },
     {
       "id": "ora-claude-opus",
@@ -73,7 +77,8 @@
       "model": "claude-opus-5-5",
       "seeds_per_setting": 10,
       "episodes": 160,
-      "status": "needs code changes: launcher still fixed to the old seeds and to GPT-6 Astra"
+      "status": "needs a Claude interface",
+      "repository": "https://github.com/fast-rua/ORA"
     },
     {
       "id": "hexashell-astra",
@@ -81,7 +86,8 @@
       "model": "gpt-6-astra",
       "seeds_per_setting": 10,
       "episodes": 160,
-      "status": "needs code changes: launcher still fixed to the old seeds, to GPT-6 Astra and to skill files"
+      "status": "ready",
+      "repository": "https://github.com/HexaFuture/HexaShell"
     },
     {
       "id": "hexashell-claude-opus",
@@ -89,23 +95,26 @@
       "model": "claude-opus-5-5",
       "seeds_per_setting": 10,
       "episodes": 160,
-      "status": "needs code changes: launcher still fixed to the old seeds, to GPT-6 Astra and to skill files"
+      "status": "needs a Claude interface",
+      "repository": "https://github.com/HexaFuture/HexaShell"
     },
     {
       "id": "show-harness-astra",
-      "method": "Show-Harness (official code, revision 8c89d3b)",
+      "method": "Show-Harness",
       "model": "gpt-6-astra",
       "seeds_per_setting": 10,
       "episodes": 160,
-      "status": "needs code changes: not connected to PEGS yet; reply limit to be agreed"
+      "status": "not connected to PEGS yet",
+      "repository": "https://github.com/showlab/Show-Harness"
     },
     {
       "id": "show-harness-claude-opus",
-      "method": "Show-Harness (official code, revision 8c89d3b)",
+      "method": "Show-Harness",
       "model": "claude-opus-5-5",
       "seeds_per_setting": 10,
       "episodes": 160,
-      "status": "needs code changes: not connected to PEGS yet; reply limit to be agreed"
+      "status": "not connected to PEGS yet; needs a Claude interface",
+      "repository": "https://github.com/showlab/Show-Harness"
     }
   ],
   "results": [

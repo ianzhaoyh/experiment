@@ -52,7 +52,10 @@ def main():
     paired = split("paired_test")
     learning = split("hexashell_learning")
     ablation = split("ablation")
+    main_test = split("main_test")
     assert Counter(key[:2] for key in paired) == dict.fromkeys(main_settings, 10)
+    assert Counter(key[:2] for key in main_test) == dict.fromkeys(main_settings, 10)
+    assert not {s for *_, s in main_test} & {s for *_, s in [*paired, *learning, *ablation]}
     assert Counter(key[:2] for key in learning) == dict.fromkeys(main_settings, 3)
     tight = {(family, min(g for f, g in main_settings if f == family)) for family, _ in main_settings}
     assert Counter(key[:2] for key in ablation) == dict.fromkeys(tight, 10)
@@ -62,7 +65,7 @@ def main():
     assert all(seed not in paired_seeds[family] for family, _, seed in learning)
     assert all(ablation[key] == paired[key] for key in ablation.keys() & paired.keys())
     assert len(ablation.keys() - paired.keys()) == 3
-    print(f"Verified {len(assets)} assets, {len(paired)} paired tests, {len(learning)} learning starts, "
+    print(f"Verified {len(assets)} assets, {len(main_test)} main tests, {len(paired)} tests of the previous round, {len(learning)} learning starts, "
           f"and {len(ablation)} ablation starts.")
 
 

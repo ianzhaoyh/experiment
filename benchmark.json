@@ -7,8 +7,8 @@
   "clearance_units": "micrometers per side",
   "control_interval_s": 0.02,
   "formal_control_step_limit": 1800,
-  "formal_max_agent_replies": 40,
-  "formal_wall_seconds_limit": null,
+  "formal_max_agent_replies": null,
+  "formal_wall_seconds_limit": 3600,
   "formal_agent_model": "gpt-6-astra",
   "formal_agent_effort": "high",
   "success": {

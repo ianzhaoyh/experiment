@@ -1,20 +1,13 @@
-"""Verify PEGS initial state hashes without opening a renderer or calling a model."""
+"""Verify the PEGS starts without opening a renderer or calling a model."""
 import argparse
 import csv
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
-from hashlib import sha256
 import json
 from pathlib import Path
 
-import numpy as np
-
 from pegs_session import DEFAULT_STEP_LIMIT, create_station
-
-
-def state_hash(station):
-    state = np.r_[station.d.qpos, station.d.qvel, station.ref_p, station.ref_yaw]
-    return sha256(state.tobytes()).hexdigest()
+from pegs_starts import confirm
 
 
 def main():
@@ -50,9 +43,12 @@ def check_setting(job):
         station, _ = create_station(family, gap, DEFAULT_STEP_LIMIT)
         try:
             station.reset(seed)
-            actual = state_hash(station)
-            if actual != reference or station.steps or station.holding_part:
-                raise RuntimeError(f"{family} {gap} µm seed {seed}: initial state {actual}, expected {reference}")
+            try:
+                confirm(station, reference)
+            except RuntimeError as error:
+                raise RuntimeError(f"{family} {gap} µm seed {seed}: {error}") from None
+            if station.steps or station.holding_part:
+                raise RuntimeError(f"{family} {gap} µm seed {seed}: not at step 0 with an empty gripper")
             station.tick()
             verdict = station.truth(hold=False)
             if station.steps != 1 or verdict["pegs_success"]:

@@ -14,7 +14,7 @@ def evidence(directory):
     if result["errors"] or result["card"]["skill"]:
         raise ValueError(f"Invalid skill-learning episode: {directory.name}")
     if (result["settings"]["model"] != "gpt-6-astra" or result["settings"]["reasoning_effort"] != "high"
-            or result["step_limit"] != 1800 or result["settings"]["max_turns"] != 40 or result["settings"]["budget_s"] is not None):
+            or result["step_limit"] != 1800 or result["settings"]["max_turns"] is not None or result["settings"]["budget_s"] != 3600):
         raise ValueError(f"Episode used a different learning protocol: {directory.name}")
     cells = [json.loads(line) for line in (directory / "cells.jsonl").read_text().splitlines() if line]
     visible = [{"action_code": c["code"][:550], "visible_feedback": c["output"][:750], "error": c["error"]}

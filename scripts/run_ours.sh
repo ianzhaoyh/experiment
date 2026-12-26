@@ -7,7 +7,7 @@ set -euo pipefail
 repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 code=${PEGS_OURS_ROOT:-"$repo/.pegs-deps/Agent_Robo"}
 url=${PEGS_OURS_URL:-https://github.com/ianzhaoyh/Agent_Robo.git}
-revision=16e70b79317ed425dab85275eac339dcbd8522d6
+revision=a1730a8326260ead3fed22d7ce68727dfb5edfd2
 
 case "${1:?setup, summary MODEL, or a model such as gpt-6-astra or claude-opus-5-5}" in
     setup)

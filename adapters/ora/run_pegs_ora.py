@@ -167,7 +167,8 @@ def build_plan(upstream, table_z, family, gap, seed):
         runtime={"kind": "pegs", "transport": "local_rpc", "main_camera": "agentview",
                  "public_environment_context": PUBLIC,
                  "workspace_bounds_m": {"x": [0.05, 0.85], "y": [-0.5, 0.5], "z": [-0.05, 0.70]}},
-        budgets={"max_robot_decisions": 40, "max_model_calls": 40, "max_sim_steps": 1800, "wall_time_s": 3600},
+        # The control steps are the budget. The other three only stop an episode that hangs.
+        budgets={"max_robot_decisions": 1000, "max_model_calls": 1000, "max_sim_steps": 1800, "wall_time_s": 3600},
     )
     for field, path in (("tool_manual", manual), ("episode_prefix", core)):
         spec["policy_context"][field] = [path.relative_to(upstream).as_posix()]
@@ -180,11 +181,11 @@ def trial_key(family, gap, seed):
 
 
 def input_state(family, gap, seed):
-    with (REPO / "splits/paired_test.tsv").open(newline="") as stream:
+    with (REPO / "splits/main_test.tsv").open(newline="") as stream:
         for row in csv.DictReader(stream, delimiter="\t"):
             if (row["family"], int(row["clearance_um"]), int(row["seed"])) == (family, gap, seed):
                 return row["state_id"]
-    raise ValueError(f"{trial_key(family, gap, seed)} is absent from the fixed paired test split")
+    raise ValueError(f"{trial_key(family, gap, seed)} is absent from the fixed test split")
 
 
 def provider_usage(path):
