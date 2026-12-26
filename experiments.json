@@ -52,6 +52,13 @@
       "model": "claude-fable-5-2",
       "seeds_per_setting": 10,
       "episodes": 160
+    },
+    {
+      "id": "show-harness-astra",
+      "method": "Show-Harness (official code, revision 8c89d3b; not connected to PEGS yet, reply limit to be agreed)",
+      "model": "gpt-6-astra",
+      "seeds_per_setting": 10,
+      "episodes": 160
     }
   ],
   "results": [

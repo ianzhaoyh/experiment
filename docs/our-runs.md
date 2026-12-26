@@ -1,6 +1,6 @@
-# 要跑哪些实验：我们的方法和 Direct EEF
+# 要跑哪些实验：我们的方法、Direct EEF 和 Show-Harness
 
-这份是给跑实验的人看的，三个模型，每个模型跑两种方法，一共 960 局。先跑主实验 1 到 3，再跑 Direct EEF。
+这份是给跑实验的人看的，一共 1120 局。先跑主实验 1 到 3，再跑两个 baseline。
 
 ## 1. 跑什么
 
@@ -10,8 +10,11 @@
 | 主实验 2 | Claude Opus 5.5（`claude-opus-5-5`） | high | 同上 | 10 | 160 |
 | 主实验 3 | Claude Fable 5.2（`claude-fable-5-2`） | high | 同上 | 10 | 160 |
 | Direct EEF | 上面三个模型各一遍 | high | 同上 | 10 | 160 × 3 |
+| Show-Harness | GPT-6 Astra | high | 同上 | 10 | 160 |
 
 Direct EEF 是 baseline：agent 自己用末端指令做完全程，没有约束、`align` 和 `insert`，但看得到腕部力。
+
+Show-Harness 也是 baseline，用[官方代码](https://github.com/KasLoot/Show-Harness)（版本 `8c89d3b`，自带一个 MuJoCo 插插头任务）。**它还没有接到 PEGS 上，下面的启动命令不包含它**，接的时候用同一批零件、种子和成功标准。它一次回复只走一个动作，官方配置是最多 200 次，所以下面的 40 次回复上限对它不适用，用多少开跑前先和仓库主人定。
 
 所有实验都一样：每局最多 **1800 控制步、40 次模型回复、1 小时**，接触用硬参数。这些已经写在启动脚本里，不要改。
 
