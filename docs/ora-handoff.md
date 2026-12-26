@@ -1,5 +1,7 @@
 # ORA on PEGS
 
+> **Previous round.** The paper's runs now use other seeds (`splits/main_test.tsv`), hard contact and two agent models, and HexaShell runs without skills. See section 5 of [`our-runs.md`](our-runs.md) before starting anything.
+
 This baseline uses the official ORA Pi tool loop from [fast-rua/ORA](https://github.com/fast-rua/ORA/tree/ccd1801ebec262ad5764af163519c14260c943a4), revision `ccd1801ebec262ad5764af163519c14260c943a4`. The adapter publishes calibrated front and wrist RGB-D and visible Panda proprioception. It maps ORA's pose and gripper actions to the PEGS simulator controller. The agent can use ORA's camera and geometry tools. Only the evaluator reads the insertion predicate. No task-specific fitting or insertion skill is supplied to the agent.
 
 ## Model host setup

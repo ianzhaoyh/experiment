@@ -1,5 +1,7 @@
 # Operator handoff for the two PEGS baselines
 
+> **Previous round.** The paper's runs now use other seeds (`splits/main_test.tsv`), hard contact and two agent models, and HexaShell runs without skills. See section 5 of [`our-runs.md`](our-runs.md) before starting anything.
+
 Run **HexaShell** and **ORA (Open Robot-Use Agents)**. Both are agent baselines. GPT-6 Astra high sees observations and chooses the robot's next actions from tabletop pickup through insertion.
 
 | Method | What the agent uses | Preparation | Paired tests |

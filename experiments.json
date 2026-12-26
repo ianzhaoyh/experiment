@@ -16,42 +16,96 @@
       "method": "ours",
       "model": "gpt-6-astra",
       "seeds_per_setting": 10,
-      "episodes": 160
+      "episodes": 160,
+      "status": "ready"
     },
     {
       "id": "main-claude-opus",
       "method": "ours",
       "model": "claude-opus-5-5",
       "seeds_per_setting": 10,
-      "episodes": 160
+      "episodes": 160,
+      "status": "ready"
     },
     {
       "id": "direct-astra",
       "method": "direct end-effector control (the agent alone)",
       "model": "gpt-6-astra",
       "seeds_per_setting": 10,
-      "episodes": 160
+      "episodes": 160,
+      "status": "ready"
     },
     {
       "id": "direct-claude-opus",
       "method": "direct end-effector control (the agent alone)",
       "model": "claude-opus-5-5",
       "seeds_per_setting": 10,
-      "episodes": 160
+      "episodes": 160,
+      "status": "ready"
+    },
+    {
+      "id": "forceharness-astra",
+      "method": "ForceHarness",
+      "model": "gpt-6-astra",
+      "seeds_per_setting": 10,
+      "episodes": 160,
+      "status": "needs code changes: adapter not in this repository"
+    },
+    {
+      "id": "forceharness-claude-opus",
+      "method": "ForceHarness",
+      "model": "claude-opus-5-5",
+      "seeds_per_setting": 10,
+      "episodes": 160,
+      "status": "needs code changes: adapter not in this repository"
+    },
+    {
+      "id": "ora-astra",
+      "method": "ORA",
+      "model": "gpt-6-astra",
+      "seeds_per_setting": 10,
+      "episodes": 160,
+      "status": "needs code changes: launcher still fixed to the old seeds and to GPT-6 Astra"
+    },
+    {
+      "id": "ora-claude-opus",
+      "method": "ORA",
+      "model": "claude-opus-5-5",
+      "seeds_per_setting": 10,
+      "episodes": 160,
+      "status": "needs code changes: launcher still fixed to the old seeds and to GPT-6 Astra"
+    },
+    {
+      "id": "hexashell-astra",
+      "method": "HexaShell without skills",
+      "model": "gpt-6-astra",
+      "seeds_per_setting": 10,
+      "episodes": 160,
+      "status": "needs code changes: launcher still fixed to the old seeds, to GPT-6 Astra and to skill files"
+    },
+    {
+      "id": "hexashell-claude-opus",
+      "method": "HexaShell without skills",
+      "model": "claude-opus-5-5",
+      "seeds_per_setting": 10,
+      "episodes": 160,
+      "status": "needs code changes: launcher still fixed to the old seeds, to GPT-6 Astra and to skill files"
     },
     {
       "id": "show-harness-astra",
-      "method": "Show-Harness (official code, revision 8c89d3b; not connected to PEGS yet, reply limit to be agreed)",
+      "method": "Show-Harness (official code, revision 8c89d3b)",
       "model": "gpt-6-astra",
       "seeds_per_setting": 10,
-      "episodes": 160
+      "episodes": 160,
+      "status": "needs code changes: not connected to PEGS yet; reply limit to be agreed"
     },
     {
       "id": "show-harness-claude-opus",
-      "method": "Show-Harness (official code, revision 8c89d3b; not connected to PEGS yet, reply limit to be agreed)",
+      "method": "Show-Harness (official code, revision 8c89d3b)",
       "model": "claude-opus-5-5",
       "seeds_per_setting": 10,
-      "episodes": 160
+      "episodes": 160,
+      "status": "needs code changes: not connected to PEGS yet; reply limit to be agreed"
     }
   ],
   "results": [

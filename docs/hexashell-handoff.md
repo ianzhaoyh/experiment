@@ -1,5 +1,7 @@
 # HexaShell on PEGS
 
+> **Previous round.** The paper's runs now use other seeds (`splits/main_test.tsv`), hard contact and two agent models, and HexaShell runs without skills. See section 5 of [`our-runs.md`](our-runs.md) before starting anything.
+
 Run [HexaShell](https://github.com/HexaFuture/HexaShell) at revision `11d48444ca8a09413cb03fe9d6e2521d3e1e8fa3` with the supplied budget and thread patch. The agent uses GPT-6 Astra high and HexaShell's Python interface to inspect the two calibrated RGB-D views, move the Panda, and operate the gripper. The system prompt describes the equipment and available commands. The formal test prompt adds the frozen skill for the selected part and clearance.
 
 ## Setup and offline checks

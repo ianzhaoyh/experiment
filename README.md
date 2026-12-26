@@ -19,7 +19,7 @@ Follow the [two-baseline operator handoff](docs/start-here.md) for camera checks
 
 ## Current runs
 
-The runs of our method and of the baselines Direct EEF and Show-Harness for the paper (which tasks, seeds, models and reasoning effort, how to start them and which results to return) are in [`docs/our-runs.md`](docs/our-runs.md) (Chinese), with the same plan for scripts in [`experiments.json`](experiments.json) and the seeds in [`splits/main_test.tsv`](splits/main_test.tsv). The HexaShell and ORA handoff below still describes the previous round, with its own seeds and contact settings.
+The runs of our method and of the five baselines for the paper (which tasks, seeds, models and reasoning effort, how to start them and which results to return) are in [`docs/our-runs.md`](docs/our-runs.md) (Chinese), with the same plan for scripts in [`experiments.json`](experiments.json) and the seeds in [`splits/main_test.tsv`](splits/main_test.tsv). The HexaShell and ORA handoff below still describes the previous round, with its own seeds and contact settings.
 
 ## Tasks
 

@@ -1,6 +1,6 @@
-# 要跑哪些实验：我们的方法、Direct EEF 和 Show-Harness
+# 要跑哪些实验：我们的方法和五个 baseline
 
-这份是给跑实验的人看的，两个模型，三种方法，一共 960 局。先跑主实验 1 和 2，再跑两个 baseline。
+这份是给跑实验的人看的，两个模型，六种方法，一共 1920 局。先跑主实验 1 和 2，再跑 Direct EEF，这两种方法现在就能跑；其余四个 baseline 要先改代码。
 
 ## 1. 跑什么
 
@@ -9,13 +9,16 @@
 | 主实验 1 | GPT-6 Astra（`gpt-6-astra`） | high | 8 种零件 × 粗细 2 档 | 10 | 160 |
 | 主实验 2 | Claude Opus 5.5（`claude-opus-5-5`） | high | 同上 | 10 | 160 |
 | Direct EEF | 上面两个模型各一遍 | high | 同上 | 10 | 160 × 2 |
+| ForceHarness | 上面两个模型各一遍 | high | 同上 | 10 | 160 × 2 |
+| ORA | 上面两个模型各一遍 | high | 同上 | 10 | 160 × 2 |
+| HexaShell（不带技能） | 上面两个模型各一遍 | high | 同上 | 10 | 160 × 2 |
 | Show-Harness | 上面两个模型各一遍 | high | 同上 | 10 | 160 × 2 |
 
 Direct EEF 是 baseline：agent 自己用末端指令做完全程，没有约束、`align` 和 `insert`，但看得到腕部力。
 
-Show-Harness 也是 baseline，用[官方代码](https://github.com/KasLoot/Show-Harness)（版本 `8c89d3b`，自带一个 MuJoCo 插插头任务）。**它还没有接到 PEGS 上，下面的启动命令不包含它**，接的时候用同一批零件、种子和成功标准。它自带的配置只有 GPT、Gemini 和本地模型，没有 Claude，要用 Opus 5.5 还得加上 Claude 接口。它一次回复只走一个动作，官方配置是最多 200 次，所以下面的 40 次回复上限对它不适用，用多少开跑前先和仓库主人定。
+其余四个 baseline 要先改代码再跑，见[第 5 节](#5-四个要先改代码的-baseline)。
 
-所有实验都一样：每局最多 **1800 控制步、40 次模型回复、1 小时**，接触用硬参数。这些已经写在启动脚本里，不要改。
+所有实验都一样：每局最多 **1800 控制步、40 次模型回复、1 小时**，接触用硬参数。我们的方法和 Direct EEF 的启动脚本里已经写好，不要改；其余四个 baseline 也要用同样的设置（Show-Harness 的回复上限除外）。
 
 成功的标准：零件被抓起过，并且完全插入后连续保持 30 个控制步，在 1800 步以内。物理警告只记录，不影响成功与否。
 
@@ -36,7 +39,7 @@ Show-Harness 也是 baseline，用[官方代码](https://github.com/KasLoot/Show
 
 同一份名单在 [`splits/main_test.tsv`](../splits/main_test.tsv)，还带着每个种子的孔和零件的起始位置。种子是按编号顺序取的，没有看过结果再挑；圆形跳过的几个号，是零件放到桌上站不稳、没法开局。
 
-## 3. 怎么跑
+## 3. 怎么跑我们的方法和 Direct EEF
 
 需要 Linux、git、`uv`（或 Python 3.11），以及代码仓库 `Agent_Robo` 的访问权限（私有，找仓库主人开）。接触网络很小，用 CPU 就行；相机渲染用 EGL，最好有显卡：没有显卡也能跑，但会慢一倍以上，用时就不能拿来比较了。
 
@@ -64,7 +67,7 @@ bash scripts/run_ours.sh summary gpt-6-astra                       # 随时可�
 
 ## 4. 要得到什么结果
 
-跑完把整个 `.pegs-deps/Agent_Robo/results/pegs_paper/` 交回来。每个模型一个文件夹，里面有：
+我们的方法和 Direct EEF，跑完把整个 `.pegs-deps/Agent_Robo/results/pegs_paper/` 交回来。每个模型一个文件夹，里面有：
 
 | 文件 | 内容 |
 |---|---|
@@ -72,5 +75,26 @@ bash scripts/run_ours.sh summary gpt-6-astra                       # 随时可�
 | `table_rows.tex` | 论文主表的行，每种方法一行（`full` 是我们，`agent only` 是 Direct EEF）：粗、细两档每种零件 10 局成功几局、总成功率，平均用时和 token |
 | `full/零件_间隙/种子/`，Direct EEF 在 `both/` 里 | 每局的视频、模型的逐轮回复和事件记录 |
 
+其余四个 baseline 交各自的结果文件夹，每局至少要有上面 `episodes.csv` 里的那些列。
+
 交之前看一眼：`summary` 最后一行如果列出“没有结果”的局，再跑一次同样的命令；主实验每种设置都应该是 10 局。
 另外说明：机器的 CPU 型号、并行数，有没有中断过。
+
+## 5. 四个要先改代码的 baseline
+
+正式跑之前，每个都要满足下面几条，否则不能和我们的结果放进一张表：
+
+1. **种子**用 `splits/main_test.tsv`，不用旧的 `splits/paired_test.tsv`。零件和孔的起始位置要和表里一致。
+2. **接触**用硬参数：零件和孔的 `solref 0.002 1`、`solimp 0.99 0.999 0.001 0.5 2`，仿真步长 1 ms，平面之间多点接触。`simulator/` 里的公共环境，插销每次重置后还是 FINEST 的软参数（`solref 0.003 1`、`solimp 0.95 0.99 0.001 0.5 2`），要改掉；USB-A、USB-C、HDMI 已经是硬参数。
+3. **两个模型都能跑**：GPT-6 Astra 和 Claude Opus 5.5，都用 high。
+4. **上限和成功标准**同第 1 节。
+5. **旧结果不能沿用**，种子和接触都变了，要全部重跑。
+
+| baseline | 代码 | 除了上面几条，还要改什么 |
+|---|---|---|
+| ForceHarness | [官方仓库](https://github.com/showlab/ForceHarness)，PEGS 的适配不在本仓库 | 交结果时写明用的版本 |
+| ORA | [`ora-handoff.md`](ora-handoff.md)，`adapters/ora/` | 启动脚本里写死了旧种子和 GPT-6 Astra，要放开 |
+| HexaShell | [`hexashell-handoff.md`](hexashell-handoff.md)，`adapters/hexashell/` | **不带技能**，所以不用跑那 48 局学习。启动脚本里写死了旧种子和 GPT-6 Astra，正式测试还强制要求技能文件，都要放开 |
+| Show-Harness | [官方仓库](https://github.com/KasLoot/Show-Harness)，版本 `8c89d3b` | 还没有接到 PEGS 上，也没有 Claude 接口。它一次回复只走一个动作，官方插插头的配置是最多 200 次，40 次不适用，**用多少开跑前先和仓库主人定** |
+
+每个 baseline 先用 1 个种子试跑几局，确认有结果、估出费用，再全部跑。
