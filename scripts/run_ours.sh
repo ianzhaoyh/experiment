@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Our method on PEGS (docs/our-runs.md). The code is a private repository: you need access to it.
 #   bash scripts/run_ours.sh setup                 fetch the code at the pinned version, install, self-check (no model call)
-#   bash scripts/run_ours.sh MODEL [options]       the main experiment
+#   bash scripts/run_ours.sh MODEL [options]       our method; MODEL direct [options]: the baseline Direct EEF
 #   bash scripts/run_ours.sh summary MODEL         tables of what is done so far
 set -euo pipefail
 repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 code=${PEGS_OURS_ROOT:-"$repo/.pegs-deps/Agent_Robo"}
 url=${PEGS_OURS_URL:-https://github.com/ianzhaoyh/Agent_Robo.git}
-revision=e32e785d202aff6646a36effa0e374c3468790c2
+revision=16e70b79317ed425dab85275eac339dcbd8522d6
 
 case "${1:?setup, summary MODEL, or a model such as gpt-6-astra, claude-opus-5-5 or claude-fable-5-2}" in
     setup)

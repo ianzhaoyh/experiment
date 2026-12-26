@@ -1,6 +1,6 @@
-# 我们的方法：要跑哪些实验
+# 要跑哪些实验：我们的方法和 Direct EEF
 
-这份是给跑实验的人看的，一共三个实验，480 局。
+这份是给跑实验的人看的，三个模型，每个模型跑两种方法，一共 960 局。先跑主实验 1 到 3，再跑 Direct EEF。
 
 ## 1. 跑什么
 
@@ -9,14 +9,17 @@
 | 主实验 1 | GPT-6 Astra（`gpt-6-astra`） | high | 8 种零件 × 粗细 2 档 | 10 | 160 |
 | 主实验 2 | Claude Opus 5.5（`claude-opus-5-5`） | high | 同上 | 10 | 160 |
 | 主实验 3 | Claude Fable 5.2（`claude-fable-5-2`） | high | 同上 | 10 | 160 |
+| Direct EEF | 上面三个模型各一遍 | high | 同上 | 10 | 160 × 3 |
 
-三个实验都一样：每局最多 **1800 控制步、40 次模型回复、1 小时**，接触用硬参数。这些已经写在启动脚本里，不要改。
+Direct EEF 是 baseline：agent 自己用末端指令做完全程，没有约束、`align` 和 `insert`，但看得到腕部力。
+
+所有实验都一样：每局最多 **1800 控制步、40 次模型回复、1 小时**，接触用硬参数。这些已经写在启动脚本里，不要改。
 
 成功的标准：零件被抓起过，并且完全插入后连续保持 30 个控制步，在 1800 步以内。物理警告只记录，不影响成功与否。
 
 ## 2. 哪个任务用哪些种子
 
-三个模型用同一批种子。
+所有模型和方法用同一批种子。
 
 | 零件 | 粗档 | 细档 |
 |---|---|---|
@@ -48,12 +51,14 @@ nohup bash scripts/run_ours.sh gpt-6-astra --parallel 8 > astra.log 2>&1 &     #
 nohup bash scripts/run_ours.sh claude-opus-5-5 --parallel 8 > opus.log 2>&1 &     # 主实验 2（同时跑就加 --port 25000）
 nohup bash scripts/run_ours.sh claude-fable-5-2 --parallel 8 > fable.log 2>&1 &   # 主实验 3（同时跑就加 --port 27000）
 
+nohup bash scripts/run_ours.sh gpt-6-astra direct --parallel 8 > astra_direct.log 2>&1 &   # Direct EEF，另外两个模型同样加 direct
+
 bash scripts/run_ours.sh summary gpt-6-astra                       # 随时可看结果
 ```
 
 - **先试跑，再估费用。** 试跑的局在正式名单里，会直接算进去。
 - **断了就用同一条命令接着跑。** 跑完的会跳过，模型服务出错的那局会自动重跑。**失败的局不要重跑。**
-- `--parallel` 不要超过 CPU 核数。论文要比较用时，所以三个实验最好一个跑完再跑下一个，用一样的并行数，机器上不要跑别的。
+- `--parallel` 不要超过 CPU 核数。论文要比较用时，所以最好一个实验跑完再跑下一个，用一样的并行数，机器上不要跑别的。
 - 两个 Claude 模型用同一个 Anthropic key。账号若签了零数据保留，Fable 5.2 不能用。
 - Claude 接口用本地假服务器测过，还没有用真 key 跑过，第一次一定先试跑。
 - key 只放在本机文件里，不要写进命令、日志或仓库。
@@ -65,8 +70,8 @@ bash scripts/run_ours.sh summary gpt-6-astra                       # 随时可�
 | 文件 | 内容 |
 |---|---|
 | `episodes.csv` | 每局一行：零件、间隙、种子、成功与否、控制步数、分钟、模型回复数、token（输入、缓存、输出） |
-| `table_rows.tex` | 论文主表的一行：粗、细两档每种零件 10 局成功几局、总成功率，平均用时和 token |
-| `full/零件_间隙/种子/` | 每局的视频、模型的逐轮回复和事件记录 |
+| `table_rows.tex` | 论文主表的行，每种方法一行（`full` 是我们，`agent only` 是 Direct EEF）：粗、细两档每种零件 10 局成功几局、总成功率，平均用时和 token |
+| `full/零件_间隙/种子/`，Direct EEF 在 `both/` 里 | 每局的视频、模型的逐轮回复和事件记录 |
 
 交之前看一眼：`summary` 最后一行如果列出“没有结果”的局，再跑一次同样的命令；主实验每种设置都应该是 10 局。
 另外说明：机器的 CPU 型号、并行数，有没有中断过。
