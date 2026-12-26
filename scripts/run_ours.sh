@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # Our method on PEGS (docs/our-runs.md). The code is a private repository: you need access to it.
 #   bash scripts/run_ours.sh setup                 fetch the code at the pinned version, install, self-check (no model call)
-#   bash scripts/run_ours.sh MODEL [options]       the main experiment, or MODEL ablation [options]
+#   bash scripts/run_ours.sh MODEL [options]       the main experiment
 #   bash scripts/run_ours.sh summary MODEL         tables of what is done so far
 set -euo pipefail
 repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 code=${PEGS_OURS_ROOT:-"$repo/.pegs-deps/Agent_Robo"}
 url=${PEGS_OURS_URL:-https://github.com/ianzhaoyh/Agent_Robo.git}
-revision=f0d9c93590470fd5d4ca22ae8b6446d1429a735b
+revision=1e19947f601184e56e23fc8646fdefc96c5cd164
 
-case "${1:?setup, summary MODEL, or a model such as gpt-6-astra or claude-opus-5-6}" in
+case "${1:?setup, summary MODEL, or a model such as gpt-6-astra, claude-opus-5-5 or claude-fable-5-2}" in
     setup)
         if [[ ! -e "$code/.git" ]]; then
             git clone --branch decouple-insert "$url" "$code" || {
