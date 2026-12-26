@@ -9,7 +9,7 @@ code=${PEGS_OURS_ROOT:-"$repo/.pegs-deps/Agent_Robo"}
 url=${PEGS_OURS_URL:-https://github.com/ianzhaoyh/Agent_Robo.git}
 revision=16e70b79317ed425dab85275eac339dcbd8522d6
 
-case "${1:?setup, summary MODEL, or a model such as gpt-6-astra, claude-opus-5-5 or claude-fable-5-2}" in
+case "${1:?setup, summary MODEL, or a model such as gpt-6-astra or claude-opus-5-5}" in
     setup)
         if [[ ! -e "$code/.git" ]]; then
             git clone "$url" "$code" || {

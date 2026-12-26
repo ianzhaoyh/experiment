@@ -1,6 +1,6 @@
 # 要跑哪些实验：我们的方法、Direct EEF 和 Show-Harness
 
-这份是给跑实验的人看的，一共 1440 局。先跑主实验 1 到 3，再跑两个 baseline。
+这份是给跑实验的人看的，两个模型，三种方法，一共 960 局。先跑主实验 1 和 2，再跑两个 baseline。
 
 ## 1. 跑什么
 
@@ -8,13 +8,12 @@
 |---|---|---|---|---:|---:|
 | 主实验 1 | GPT-6 Astra（`gpt-6-astra`） | high | 8 种零件 × 粗细 2 档 | 10 | 160 |
 | 主实验 2 | Claude Opus 5.5（`claude-opus-5-5`） | high | 同上 | 10 | 160 |
-| 主实验 3 | Claude Fable 5.2（`claude-fable-5-2`） | high | 同上 | 10 | 160 |
-| Direct EEF | 上面三个模型各一遍 | high | 同上 | 10 | 160 × 3 |
-| Show-Harness | 上面三个模型各一遍 | high | 同上 | 10 | 160 × 3 |
+| Direct EEF | 上面两个模型各一遍 | high | 同上 | 10 | 160 × 2 |
+| Show-Harness | 上面两个模型各一遍 | high | 同上 | 10 | 160 × 2 |
 
 Direct EEF 是 baseline：agent 自己用末端指令做完全程，没有约束、`align` 和 `insert`，但看得到腕部力。
 
-Show-Harness 也是 baseline，用[官方代码](https://github.com/KasLoot/Show-Harness)（版本 `8c89d3b`，自带一个 MuJoCo 插插头任务）。**它还没有接到 PEGS 上，下面的启动命令不包含它**，接的时候用同一批零件、种子和成功标准。它自带的配置只有 GPT、Gemini 和本地模型，没有 Claude，要用两个 Claude 模型还得加上 Claude 接口。它一次回复只走一个动作，官方配置是最多 200 次，所以下面的 40 次回复上限对它不适用，用多少开跑前先和仓库主人定。
+Show-Harness 也是 baseline，用[官方代码](https://github.com/KasLoot/Show-Harness)（版本 `8c89d3b`，自带一个 MuJoCo 插插头任务）。**它还没有接到 PEGS 上，下面的启动命令不包含它**，接的时候用同一批零件、种子和成功标准。它自带的配置只有 GPT、Gemini 和本地模型，没有 Claude，要用 Opus 5.5 还得加上 Claude 接口。它一次回复只走一个动作，官方配置是最多 200 次，所以下面的 40 次回复上限对它不适用，用多少开跑前先和仓库主人定。
 
 所有实验都一样：每局最多 **1800 控制步、40 次模型回复、1 小时**，接触用硬参数。这些已经写在启动脚本里，不要改。
 
@@ -48,13 +47,11 @@ bash scripts/run_ours.sh setup                                     # 拉代码�
 
 bash scripts/run_ours.sh gpt-6-astra --part square usb_a --seeds 1       # 先试 4 局
 bash scripts/run_ours.sh claude-opus-5-5 --part square usb_a --seeds 1
-bash scripts/run_ours.sh claude-fable-5-2 --part square usb_a --seeds 1
 
 nohup bash scripts/run_ours.sh gpt-6-astra --parallel 8 > astra.log 2>&1 &     # 主实验 1
 nohup bash scripts/run_ours.sh claude-opus-5-5 --parallel 8 > opus.log 2>&1 &     # 主实验 2（同时跑就加 --port 25000）
-nohup bash scripts/run_ours.sh claude-fable-5-2 --parallel 8 > fable.log 2>&1 &   # 主实验 3（同时跑就加 --port 27000）
 
-nohup bash scripts/run_ours.sh gpt-6-astra direct --parallel 8 > astra_direct.log 2>&1 &   # Direct EEF，另外两个模型同样加 direct
+nohup bash scripts/run_ours.sh gpt-6-astra direct --parallel 8 > astra_direct.log 2>&1 &   # Direct EEF，Opus 5.5 同样加 direct
 
 bash scripts/run_ours.sh summary gpt-6-astra                       # 随时可看结果
 ```
@@ -62,7 +59,6 @@ bash scripts/run_ours.sh summary gpt-6-astra                       # 随时可�
 - **先试跑，再估费用。** 试跑的局在正式名单里，会直接算进去。
 - **断了就用同一条命令接着跑。** 跑完的会跳过，模型服务出错的那局会自动重跑。**失败的局不要重跑。**
 - `--parallel` 不要超过 CPU 核数。论文要比较用时，所以最好一个实验跑完再跑下一个，用一样的并行数，机器上不要跑别的。
-- 两个 Claude 模型用同一个 Anthropic key。账号若签了零数据保留，Fable 5.2 不能用。
 - Claude 接口用本地假服务器测过，还没有用真 key 跑过，第一次一定先试跑。
 - key 只放在本机文件里，不要写进命令、日志或仓库。
 
